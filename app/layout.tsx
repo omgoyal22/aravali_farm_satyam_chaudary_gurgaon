@@ -7,10 +7,10 @@ const inter = localFont({
 })
 
 export const metadata = {
-  title: 'Saanreya - Premium Venue & Event Space',
-  description: 'Beautiful property venue for Airbnb stays, photo shoots, events, and wellness activities. Accommodates up to 50 guests.',
+  title: 'ARAVALI FARM - Premium Venue for Events & Stays',
+  description: 'Beautiful property venue for Airbnb stays, photo shoots, events, and wellness activities.',
    icons: {
-    icon: "/favicon2.ico",   
+    icon: "/favicon.ico",   
   }
 }
 

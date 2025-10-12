@@ -6,36 +6,36 @@ const Themes = () => {
   const themes = [
     {
       id: 1,
-      title: "Airbnb Accommodation",
-      subtitle: "Premium Stay Experience",
-      description: "Book our beautiful property for your perfect getaway. Comfortable accommodation for up to 50 guests with modern amenities and scenic surroundings.",
-      image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      buttonText: "BOOK NOW",
-      layout: "left"
+  title: "Birthday Celebration Venue",
+  subtitle: "Perfect for Memorable Birthdays",
+  description: "Celebrate your special day at our stunning venue. We offer a spacious area, delicious food, and a vibrant atmosphere, perfect for hosting unforgettable birthday parties with family and friends.",
+  image: "/images/birthday.jpeg",
+  buttonText: "BOOK YOUR PARTY",
+  layout: "left"
     },
     {
       id: 2,
-      title: "Photo Shoot Venue",
-      subtitle: "Picture Perfect Locations",
-      description: "Capture stunning moments at our picturesque property. Ideal for professional photography, pre-wedding shoots, and creative sessions with diverse backdrops.",
-      image: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      title: "Coporate Party",
+      subtitle: "The Perfect Venue for Your Next Corporate Event",
+      description: "Host your corporate party in the serene beauty of our farm. Enjoy open spaces, lush greenery, and a refreshing outdoor ambiance—ideal for team-building, celebrations, and company gatherings. Create lasting memories with your colleagues in a setting that blends nature and comfort perfectly.",
+      image: "/images/PoolLaw.jpeg",
       buttonText: "BOOK SHOOT",
       layout: "right"
     },
     {
       id: 3,
-      title: "Events & Celebrations",
-      subtitle: "Weddings • Birthdays • Parties",
-      description: "Host your special occasions in our elegant venue. Perfect for intimate weddings, birthday celebrations, and private parties accommodating up to 50 guests.",
+      title: "Bachelor Parties",
+      subtitle: "Celebrate the Groom-to-Be in Style",
+      description: "Make your bachelor party unforgettable at our beautiful farm. Enjoy wide-open spaces, fun outdoor activities, and a relaxed natural vibe—perfect for bonding with friends before the big day. Whether you want a lively celebration or a laid-back getaway, our farm offers the ideal setting for your ultimate pre-wedding bash.",
       image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
       buttonText: "PLAN EVENT",
       layout: "left"
     },
     {
       id: 4,
-      title: "Wellness & Activities",
-      subtitle: "Meditation • Yoga • Bootcamp",
-      description: "Experience tranquility and wellness at our serene property. We organize meditation sessions, yoga classes, fitness bootcamps, and guided property tours.",
+      title: "Family & Friends Parties",
+      subtitle: "Celebrate Life’s Special Moments Together",
+      description: "Gather your loved ones and make memories that last at our scenic farm. Whether it’s a birthday, anniversary, reunion, or just a weekend get-together, our open spaces and peaceful surroundings create the perfect backdrop for fun, laughter, and togetherness. Enjoy nature, good food, and great company—all in one beautiful place.",
       image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
       buttonText: "JOIN SESSION",
       layout: "right"
@@ -76,9 +76,11 @@ const Themes = () => {
           <p style={{
             fontSize: '1.125rem',
             color: '#666',
-            maxWidth: '700px',
+            lineHeight: '1.7',
+            marginBottom: '2rem',
+            maxWidth: '400px',
             margin: '0 auto',
-            lineHeight: '1.6'
+            fontFamily: 'sans-serif'
           }}>
             Experience our beautiful property through various services - from comfortable stays to memorable events, creative shoots to wellness activities
           </p>
@@ -107,14 +109,18 @@ const Themes = () => {
                 overflow: 'hidden',
                 boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)'
               }}>
-                <div style={{
-                  width: '100%',
-                  height: '100%',
-                  backgroundImage: `url(${theme.image})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  transition: 'transform 0.3s ease'
-                }} className="theme-image"></div>
+                <img 
+                  src={theme.image}
+                  alt={theme.title}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    transition: 'transform 0.3s ease'
+                  }}
+                  className="theme-image"
+                />
               </div>
 
               {/* Content Section */}
@@ -132,7 +138,7 @@ const Themes = () => {
                 }}>
                   {theme.title}
                 </h3>
-                
+
                 <h4 style={{
                   fontSize: '1rem',
                   color: '#8B4513',
@@ -151,7 +157,7 @@ const Themes = () => {
                   lineHeight: '1.7',
                   marginBottom: '2rem',
                   maxWidth: '400px',
-                  margin: theme.layout === 'right' ? '0 0 2rem auto' : '0 0 2rem 0',
+                  margin: index % 2 === 1 ? '0 0 2rem auto' : '0 0 2rem 0',  // Correctly using index here
                   fontFamily: 'sans-serif'
                 }}>
                   {theme.description}
@@ -187,9 +193,55 @@ const Themes = () => {
             </div>
           ))}
         </div>
+
+        {/* Section Navigation */}
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: '2rem',
+          marginTop: '4rem',
+          flexWrap: 'wrap'
+        }} className="section-nav">
+          {[].map((section) => (
+            <button
+              key={section}
+              onClick={() => {
+                const element = document.getElementById(section.toLowerCase());
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              style={{
+                background: 'transparent',
+                color: '#8B4513',
+                padding: '0.75rem 1.5rem',
+                fontSize: '1rem',
+                fontWeight: '600',
+                border: '2px solid #8B4513',
+                cursor: 'pointer',
+                borderRadius: '25px',
+                transition: 'all 0.3s ease',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em'
+              }}
+              onMouseOver={(e) => {
+                const target = e.target as HTMLButtonElement;
+                target.style.background = '#8B4513';
+                target.style.color = 'white';
+              }}
+              onMouseOut={(e) => {
+                const target = e.target as HTMLButtonElement;
+                target.style.background = 'transparent';
+                target.style.color = '#8B4513';
+              }}
+            >
+              {section}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   )
 }
 
-export default Themes
+export default Themes;
