@@ -194,51 +194,6 @@ const Themes = () => {
           ))}
         </div>
 
-        {/* Section Navigation */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'center',
-          gap: '2rem',
-          marginTop: '4rem',
-          flexWrap: 'wrap'
-        }} className="section-nav">
-          {[].map((section) => (
-            <button
-              key={section}
-              onClick={() => {
-                const element = document.getElementById(section.toLowerCase());
-                if (element) {
-                  element.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-              style={{
-                background: 'transparent',
-                color: '#8B4513',
-                padding: '0.75rem 1.5rem',
-                fontSize: '1rem',
-                fontWeight: '600',
-                border: '2px solid #8B4513',
-                cursor: 'pointer',
-                borderRadius: '25px',
-                transition: 'all 0.3s ease',
-                textTransform: 'uppercase',
-                letterSpacing: '0.05em'
-              }}
-              onMouseOver={(e) => {
-                const target = e.target as HTMLButtonElement;
-                target.style.background = '#8B4513';
-                target.style.color = 'white';
-              }}
-              onMouseOut={(e) => {
-                const target = e.target as HTMLButtonElement;
-                target.style.background = 'transparent';
-                target.style.color = '#8B4513';
-              }}
-            >
-              {section}
-            </button>
-          ))}
-        </div>
       </div>
     </section>
   )
