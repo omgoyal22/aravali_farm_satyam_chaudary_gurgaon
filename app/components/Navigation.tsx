@@ -130,7 +130,6 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                     location === 'gurgaon'
                       ? '#8B4513'
                       : 'white',
-                  border: 'none',
                   transition: 'color 0.3s ease',
                   outline: 'none',
                   fontWeight: location === 'gurgaon' ? '600' : '500',
@@ -168,7 +167,6 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                     location === 'noida'
                       ? '#8B4513'
                       : 'white',
-                  border: 'none',
                   transition: 'color 0.3s ease',
                   outline: 'none',
                   fontWeight: location === 'noida' ? '600' : '500',
@@ -310,7 +308,6 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   cursor: 'pointer',
                   background: 'transparent',
                   color: location === 'gurgaon' ? '#8B4513' : 'white',
-                  border: 'none',
                   outline: 'none',
                   fontWeight: location === 'gurgaon' ? '600' : '500',
                   transition: 'color 0.3s ease',
@@ -329,7 +326,6 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   cursor: 'pointer',
                   background: 'transparent',
                   color: location === 'noida' ? '#8B4513' : 'white',
-                  border: 'none',
                   outline: 'none',
                   fontWeight: location === 'noida' ? '600' : '500',
                   transition: 'color 0.3s ease',

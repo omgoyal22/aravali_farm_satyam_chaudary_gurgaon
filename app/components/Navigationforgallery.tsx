@@ -121,7 +121,6 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                     location === 'gurgaon'
                       ? '#8B4513'
                       : 'white',
-                  border: 'none',
                   transition: 'all 0.3s ease',
                   outline: 'none',
                   fontWeight: location === 'gurgaon' ? '600' : '500',
@@ -159,7 +158,6 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                     location === 'noida'
                       ? '#8B4513'
                       : 'white',
-                  border: 'none',
                   transition: 'all 0.3s ease',
                   outline: 'none',
                   fontWeight: location === 'noida' ? '600' : '500',
@@ -280,7 +278,6 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                   background:
                     location === 'gurgaon' ? 'white' : 'transparent',
                   color: location === 'gurgaon' ? '#8B4513' : 'white',
-                  border: 'none',
                   outline: 'none',
                   fontWeight: location === 'gurgaon' ? '600' : '500',
                   transition: 'all 0.3s ease',
@@ -298,7 +295,6 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                   background:
                     location === 'noida' ? 'white' : 'transparent',
                   color: location === 'noida' ? '#8B4513' : 'white',
-                  border: 'none',
                   outline: 'none',
                   fontWeight: location === 'noida' ? '600' : '500',
                   transition: 'all 0.3s ease',
