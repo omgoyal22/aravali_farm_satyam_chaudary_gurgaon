@@ -55,7 +55,7 @@ const ScrollToTopButton = () => {
         position: 'fixed',
         bottom: '30px',
         right: '30px',
-        backgroundColor: '#D4AF37',
+        backgroundColor: '#8B4513',
         color: '#fff',
         padding: '1rem',
         borderRadius: '50%',

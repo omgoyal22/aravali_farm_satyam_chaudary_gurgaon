@@ -116,11 +116,15 @@ export default function PropertyGallery() {
           gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
           maxWidth: '1400px',
           margin: '0 auto',
+          width: '100%',
+          padding: '0 1rem',
+          boxSizing: 'border-box'
         }}
       >
         {properties.map((property) => (
           <div
             key={property.id}
+            onClick={() => handleCheckAvailability(property.id)}
             style={{
               background: 'white',
               borderRadius: '16px',
@@ -239,7 +243,10 @@ export default function PropertyGallery() {
               </div>
 
               <button 
-                onClick={() => handleCheckAvailability(property.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleCheckAvailability(property.id);
+                }}
                 style={{
                   width: '100%',
                   border: '1px solid #D1D5DB',
@@ -268,6 +275,90 @@ export default function PropertyGallery() {
           </div>
         ))}
       </div>
+      
+      {/* Responsive Design */}
+      <style jsx>{`
+        /* Gallery page responsive styles */
+        @media (max-width: 1024px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(350px, 1fr))"] {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+            gap: 2rem !important;
+            padding: 0 1rem !important;
+          }
+          
+          div[style*="padding: 8rem 1.5rem 4rem"] {
+            padding: 6rem 1rem 3rem !important;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(350px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+            padding: 0 0.75rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="padding: 8rem 1.5rem 4rem"] {
+            padding: 4rem 0.75rem 2rem !important;
+          }
+          
+          h2[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
+          }
+          
+          div[style*="height: 250px"] {
+            height: 200px !important;
+          }
+          
+          div[style*="padding: 1.25rem"] {
+            padding: 1rem !important;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(350px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+            padding: 0 0.5rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="padding: 8rem 1.5rem 4rem"] {
+            padding: 3rem 0.5rem 1.5rem !important;
+          }
+          
+          h2[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1.25rem, 3vw, 2rem) !important;
+          }
+          
+          div[style*="height: 250px"] {
+            height: 180px !important;
+          }
+          
+          div[style*="padding: 1.25rem"] {
+            padding: 0.75rem !important;
+          }
+          
+          h3[style*="fontSize: 1.125rem"] {
+            font-size: 1rem !important;
+          }
+          
+          p[style*="fontSize: 0.875rem"] {
+            font-size: 0.8rem !important;
+          }
+          
+          span[style*="fontSize: 0.875rem"] {
+            font-size: 0.75rem !important;
+          }
+          
+          button[style*="fontSize: 0.875rem"] {
+            font-size: 0.8rem !important;
+          }
+        }
+      `}</style>
     </section>
   );
 }

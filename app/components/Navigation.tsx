@@ -31,7 +31,7 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
     fontFamily:
       '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     fontWeight: '500',
-    color: isScrolled ? '#333' : 'white',
+    color: isScrolled ? 'white' : 'white',
     textDecoration: 'none',
     padding: '0.5rem 0',
     transition: 'all 0.3s ease',
@@ -46,9 +46,10 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
         left: 0,
         right: 0,
         zIndex: 50,
-        background: isScrolled ? 'rgba(255, 255, 255, 0.95)' : 'transparent',
-        backdropFilter: isScrolled ? 'blur(10px)' : 'none',
-        boxShadow: isScrolled ? '0 4px 6px rgba(0, 0, 0, 0.1)' : 'none',
+        background: 'rgba(139, 69, 19, 0.95)',
+        backdropFilter: 'blur(15px)',
+        boxShadow: '0 8px 32px rgba(139, 69, 19, 0.3)',
+        borderBottom: '1px solid rgba(139, 69, 19, 0.3)',
         transition: 'all 0.3s ease',
       }}
     >
@@ -70,30 +71,15 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
           {/* Logo */}
           <div>
             <Link href="/" style={{ display: 'flex', alignItems: 'center' }}>
-              <div
+              <img
+                src="/unnamed-removebg-preview.png"
+                alt="Aravali Farm Logo"
                 style={{
-                  width: '64px',
-                  height: '64px',
-                  background: 'linear-gradient(135deg,white, #f0f0f0)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)',
-                  overflow: 'hidden',
+                  width: '120px',
+                  height: 'auto',
+                  objectFit: 'contain',
                 }}
-              >
-                <img
-                  src="/unnamed-removebg-preview.png"
-                  alt="Aravali Farm Logo"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    borderRadius: '50%',
-                  }}
-                />
-              </div>
+              />
             </Link>
           </div>
 
@@ -111,11 +97,27 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
               style={{
                 display: 'flex',
                 gap: '0.5rem',
-                background: isScrolled ? '#f5f5f5' : 'rgba(255,255,255,0.2)',
+                background: '#8B4513',
                 borderRadius: '9999px',
                 padding: '4px',
+                border: 'none',
+                position: 'relative',
               }}
             >
+              {/* Sliding Background */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '4px',
+                  left: location === 'gurgaon' ? '4px' : 'calc(50% + 2px)',
+                  width: 'calc(50% - 2px)',
+                  height: 'calc(100% - 8px)',
+                  background: 'white',
+                  borderRadius: '9999px',
+                  transition: 'left 0.3s ease',
+                  zIndex: 1,
+                }}
+              />
               <button
                 onClick={() => setLocation('gurgaon')}
                 style={{
@@ -123,20 +125,33 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   borderRadius: '9999px',
                   border: 'none',
                   cursor: 'pointer',
-                  background:
-                    location === 'gurgaon'
-                      ? '#2563EB'
-                      : isScrolled
-                      ? '#e0e0e0'
-                      : 'transparent',
+                  background: 'transparent',
                   color:
                     location === 'gurgaon'
-                      ? 'white'
-                      : isScrolled
-                      ? '#333'
+                      ? '#8B4513'
                       : 'white',
-                  transition: 'all 0.3s ease',
+                  border: 'none',
+                  transition: 'color 0.3s ease',
                   outline: 'none',
+                  fontWeight: location === 'gurgaon' ? '600' : '500',
+                  position: 'relative',
+                  zIndex: 2,
+                }}
+                onMouseOver={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location === 'gurgaon') {
+                    target.style.color = '#A0522D'
+                  } else {
+                    target.style.color = '#D4AF37'
+                  }
+                }}
+                onMouseOut={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location === 'gurgaon') {
+                    target.style.color = '#8B4513'
+                  } else {
+                    target.style.color = 'white'
+                  }
                 }}
               >
                 Gurgaon
@@ -148,20 +163,33 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   borderRadius: '9999px',
                   border: 'none',
                   cursor: 'pointer',
-                  background:
-                    location === 'noida'
-                      ? '#2563EB'
-                      : isScrolled
-                      ? '#e0e0e0'
-                      : 'transparent',
+                  background: 'transparent',
                   color:
                     location === 'noida'
-                      ? 'white'
-                      : isScrolled
-                      ? '#333'
+                      ? '#8B4513'
                       : 'white',
-                  transition: 'all 0.3s ease',
+                  border: 'none',
+                  transition: 'color 0.3s ease',
                   outline: 'none',
+                  fontWeight: location === 'noida' ? '600' : '500',
+                  position: 'relative',
+                  zIndex: 2,
+                }}
+                onMouseOver={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location === 'noida') {
+                    target.style.color = '#A0522D'
+                  } else {
+                    target.style.color = '#D4AF37'
+                  }
+                }}
+                onMouseOut={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location === 'noida') {
+                    target.style.color = '#8B4513'
+                  } else {
+                    target.style.color = 'white'
+                  }
                 }}
               >
                 Noida
@@ -176,11 +204,13 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                 style={navLinkStyle(isScrolled)}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLAnchorElement
-                  target.style.color = isScrolled ? '#8B4513' : '#D4AF37'
+                  target.style.color = '#F5F5F5'
+                  target.style.transform = 'translateY(-1px)'
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLAnchorElement
-                  target.style.color = isScrolled ? '#333' : 'white'
+                  target.style.color = 'white'
+                  target.style.transform = 'translateY(0)'
                 }}
               >
                 {item.name}
@@ -193,13 +223,22 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               style={{
-                color: isScrolled ? '#333' : 'white',
+                color: 'white',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
                 padding: '0.5rem',
-                transition: 'color 0.3s ease',
+                transition: 'all 0.3s ease',
                 outline: 'none',
+                borderRadius: '6px',
+              }}
+              onMouseOver={(e) => {
+                const target = e.target as HTMLButtonElement
+                target.style.background = 'rgba(255, 255, 255, 0.1)'
+              }}
+              onMouseOut={(e) => {
+                const target = e.target as HTMLButtonElement
+                target.style.background = 'none'
               }}
             >
               <svg
@@ -227,9 +266,10 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
               top: '100%',
               left: 0,
               right: 0,
-              background: 'rgba(255, 255, 255, 0.95)',
-              backdropFilter: 'blur(10px)',
-              boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+              background: 'rgba(139, 69, 19, 0.95)',
+              backdropFilter: 'blur(15px)',
+              boxShadow: '0 8px 32px rgba(139, 69, 19, 0.3)',
+              borderBottom: '1px solid rgba(139, 69, 19, 0.3)',
               padding: '1rem',
               display: 'flex',
               flexDirection: 'column',
@@ -238,7 +278,29 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
             className="mobile-menu"
           >
             {/* Location toggle inside mobile menu */}
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+            <div style={{ 
+              display: 'flex', 
+              gap: '0.5rem', 
+              justifyContent: 'center',
+              background: '#8B4513',
+              borderRadius: '9999px',
+              padding: '4px',
+              position: 'relative',
+            }}>
+              {/* Sliding Background for Mobile */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '4px',
+                  left: location === 'gurgaon' ? '4px' : 'calc(50% + 2px)',
+                  width: 'calc(50% - 2px)',
+                  height: 'calc(100% - 8px)',
+                  background: 'white',
+                  borderRadius: '9999px',
+                  transition: 'left 0.3s ease',
+                  zIndex: 1,
+                }}
+              />
               <button
                 onClick={() => setLocation('gurgaon')}
                 style={{
@@ -246,10 +308,14 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   borderRadius: '9999px',
                   border: 'none',
                   cursor: 'pointer',
-                  background:
-                    location === 'gurgaon' ? '#2563EB' : 'rgba(0,0,0,0.05)',
-                  color: location === 'gurgaon' ? 'white' : '#333',
+                  background: 'transparent',
+                  color: location === 'gurgaon' ? '#8B4513' : 'white',
+                  border: 'none',
                   outline: 'none',
+                  fontWeight: location === 'gurgaon' ? '600' : '500',
+                  transition: 'color 0.3s ease',
+                  position: 'relative',
+                  zIndex: 2,
                 }}
               >
                 Gurgaon
@@ -261,10 +327,14 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   borderRadius: '9999px',
                   border: 'none',
                   cursor: 'pointer',
-                  background:
-                    location === 'noida' ? '#2563EB' : 'rgba(0,0,0,0.05)',
-                  color: location === 'noida' ? 'white' : '#333',
+                  background: 'transparent',
+                  color: location === 'noida' ? '#8B4513' : 'white',
+                  border: 'none',
                   outline: 'none',
+                  fontWeight: location === 'noida' ? '600' : '500',
+                  transition: 'color 0.3s ease',
+                  position: 'relative',
+                  zIndex: 2,
                 }}
               >
                 Noida
@@ -281,10 +351,21 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   fontFamily:
                     '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'white',
                   textDecoration: 'none',
                   padding: '0.75rem 0',
-                  borderBottom: '1px solid rgba(0,0,0,0.1)',
+                  borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
+                  transition: 'all 0.3s ease',
+                }}
+                onMouseOver={(e) => {
+                  const target = e.target as HTMLAnchorElement
+                  target.style.color = '#F5F5F5'
+                  target.style.paddingLeft = '0.5rem'
+                }}
+                onMouseOut={(e) => {
+                  const target = e.target as HTMLAnchorElement
+                  target.style.color = 'white'
+                  target.style.paddingLeft = '0'
                 }}
               >
                 {item.name}

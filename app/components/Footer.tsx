@@ -99,12 +99,19 @@ const Footer = () => {
               display: 'block',
               padding: '0.5rem 0'
             }}>Gallery</a></li>
-            <li><a href="#" style={{
+            <li><a href="https://wa.me/917903962473?text=Hi! I would like to book a stay at Aravali Farm. Please provide me with more details." target="_blank" rel="noopener noreferrer" style={{
               textDecoration: 'none',
               color: '#fff',
               display: 'block',
-              padding: '0.5rem 0'
-            }}>Book Now</a></li>
+              padding: '0.5rem 0',
+              transition: 'color 0.3s ease'
+            }}
+            onMouseOver={(e) => {
+              e.currentTarget.style.color = '#25D366'
+            }}
+            onMouseOut={(e) => {
+              e.currentTarget.style.color = '#fff'
+            }}>📱 Book Now</a></li>
             <li><a href="#" style={{
               textDecoration: 'none',
               color: '#fff',

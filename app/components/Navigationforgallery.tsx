@@ -23,7 +23,7 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
     fontFamily:
       '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     fontWeight: '500',
-    color: '#333', // dark text for white background
+    color: 'white',
     textDecoration: 'none',
     padding: '0.5rem 0',
     transition: 'all 0.3s ease',
@@ -37,8 +37,10 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
         left: 0,
         right: 0,
         zIndex: 50,
-        background: 'white', // ✅ always white
-        boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+        background: 'rgba(139, 69, 19, 0.95)',
+        backdropFilter: 'blur(15px)',
+        boxShadow: '0 8px 32px rgba(139, 69, 19, 0.3)',
+        borderBottom: '1px solid rgba(139, 69, 19, 0.3)',
         transition: 'all 0.3s ease',
       }}
     >
@@ -60,30 +62,15 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
           {/* Logo */}
           <div>
             <Link href="/" style={{ display: 'flex', alignItems: 'center' }}>
-              <div
+              <img
+                src="/unnamed-removebg-preview.png"
+                alt="Aravali Farm Logo"
                 style={{
-                  width: '64px',
-                  height: '64px',
-                  background: 'linear-gradient(135deg,white, #f0f0f0)',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)',
-                  overflow: 'hidden',
+                  width: '120px',
+                  height: 'auto',
+                  objectFit: 'contain',
                 }}
-              >
-                <img
-                  src="/unnamed-removebg-preview.png"
-                  alt="Aravali Farm Logo"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    borderRadius: '50%',
-                  }}
-                />
-              </div>
+              />
             </Link>
           </div>
 
@@ -100,43 +87,61 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
             <div
               style={{
                 display: 'flex',
-                gap: '0.75rem',
+                gap: '0.5rem',
+                background: '#8B4513',
+                borderRadius: '9999px',
+                padding: '4px',
+                border: 'none',
+                position: 'relative',
               }}
             >
+              {/* Sliding Background */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '4px',
+                  left: location === 'gurgaon' ? '4px' : 'calc(50% + 2px)',
+                  width: 'calc(50% - 2px)',
+                  height: 'calc(100% - 8px)',
+                  background: 'white',
+                  borderRadius: '9999px',
+                  transition: 'left 0.3s ease',
+                  zIndex: 1,
+                }}
+              />
               <button
                 onClick={() => setLocation('gurgaon')}
                 style={{
-                  padding: '10px 20px',
-                  borderRadius: '25px',
-                  border: location === 'gurgaon' ? '2px solid #8B4513' : '2px solid #d0d0d0',
+                  padding: '6px 12px',
+                  borderRadius: '9999px',
+                  border: 'none',
                   cursor: 'pointer',
-                  background: location === 'gurgaon' ? '#8B4513' : 'rgba(255,255,255,0.9)',
-                  color: location === 'gurgaon' ? 'white' : '#666',
-                  fontSize: '0.9rem',
-                  fontWeight: '500',
-                  fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+                  background: 'transparent',
+                  color:
+                    location === 'gurgaon'
+                      ? '#8B4513'
+                      : 'white',
+                  border: 'none',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
                   outline: 'none',
+                  fontWeight: location === 'gurgaon' ? '600' : '500',
+                  position: 'relative',
+                  zIndex: 2,
                 }}
                 onMouseOver={(e) => {
-                  const target = e.currentTarget;
-                  if (location !== 'gurgaon') {
-                    target.style.background = '#f5f5f5';
-                    target.style.borderColor = '#8B4513';
-                    target.style.color = '#8B4513';
-                    target.style.transform = 'translateY(-1px)';
-                    target.style.boxShadow = '0 4px 8px rgba(0,0,0,0.15)';
+                  const target = e.target as HTMLButtonElement
+                  if (location === 'gurgaon') {
+                    target.style.color = '#A0522D'
+                  } else {
+                    target.style.color = '#D4AF37'
                   }
                 }}
                 onMouseOut={(e) => {
-                  const target = e.currentTarget;
-                  if (location !== 'gurgaon') {
-                    target.style.background = 'rgba(255,255,255,0.9)';
-                    target.style.borderColor = '#d0d0d0';
-                    target.style.color = '#666';
-                    target.style.transform = 'translateY(0)';
-                    target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+                  const target = e.target as HTMLButtonElement
+                  if (location === 'gurgaon') {
+                    target.style.color = '#8B4513'
+                  } else {
+                    target.style.color = 'white'
                   }
                 }}
               >
@@ -145,37 +150,36 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
               <button
                 onClick={() => setLocation('noida')}
                 style={{
-                  padding: '10px 20px',
-                  borderRadius: '25px',
-                  border: location === 'noida' ? '2px solid #8B4513' : '2px solid #d0d0d0',
+                  padding: '6px 12px',
+                  borderRadius: '9999px',
+                  border: 'none',
                   cursor: 'pointer',
-                  background: location === 'noida' ? '#8B4513' : 'rgba(255,255,255,0.9)',
-                  color: location === 'noida' ? 'white' : '#666',
-                  fontSize: '0.9rem',
-                  fontWeight: '500',
-                  fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+                  background: 'transparent',
+                  color:
+                    location === 'noida'
+                      ? '#8B4513'
+                      : 'white',
+                  border: 'none',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
                   outline: 'none',
+                  fontWeight: location === 'noida' ? '600' : '500',
+                  position: 'relative',
+                  zIndex: 2,
                 }}
                 onMouseOver={(e) => {
-                  const target = e.currentTarget;
-                  if (location !== 'noida') {
-                    target.style.background = '#f5f5f5';
-                    target.style.borderColor = '#8B4513';
-                    target.style.color = '#8B4513';
-                    target.style.transform = 'translateY(-1px)';
-                    target.style.boxShadow = '0 4px 8px rgba(0,0,0,0.15)';
+                  const target = e.target as HTMLButtonElement
+                  if (location === 'noida') {
+                    target.style.color = '#A0522D'
+                  } else {
+                    target.style.color = '#D4AF37'
                   }
                 }}
                 onMouseOut={(e) => {
-                  const target = e.currentTarget;
-                  if (location !== 'noida') {
-                    target.style.background = 'rgba(255,255,255,0.9)';
-                    target.style.borderColor = '#d0d0d0';
-                    target.style.color = '#666';
-                    target.style.transform = 'translateY(0)';
-                    target.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+                  const target = e.target as HTMLButtonElement
+                  if (location === 'noida') {
+                    target.style.color = '#8B4513'
+                  } else {
+                    target.style.color = 'white'
                   }
                 }}
               >
@@ -191,11 +195,13 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                 style={navLinkStyle()}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLAnchorElement
-                  target.style.color = '#8B4513'
+                  target.style.color = '#F5F5F5'
+                  target.style.transform = 'translateY(-1px)'
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLAnchorElement
-                  target.style.color = '#333'
+                  target.style.color = 'white'
+                  target.style.transform = 'translateY(0)'
                 }}
               >
                 {item.name}
@@ -208,12 +214,22 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               style={{
-                color: '#333',
+                color: 'white',
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
                 padding: '0.5rem',
-                transition: 'color 0.3s ease',
+                transition: 'all 0.3s ease',
+                outline: 'none',
+                borderRadius: '6px',
+              }}
+              onMouseOver={(e) => {
+                const target = e.target as HTMLButtonElement
+                target.style.background = 'rgba(255, 255, 255, 0.1)'
+              }}
+              onMouseOut={(e) => {
+                const target = e.target as HTMLButtonElement
+                target.style.background = 'none'
               }}
             >
               <svg
@@ -241,9 +257,10 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
               top: '100%',
               left: 0,
               right: 0,
-              background: 'rgba(255, 255, 255, 0.95)',
-              backdropFilter: 'blur(10px)',
-              boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+              background: 'rgba(139, 69, 19, 0.95)',
+              backdropFilter: 'blur(15px)',
+              boxShadow: '0 8px 32px rgba(139, 69, 19, 0.3)',
+              borderBottom: '1px solid rgba(139, 69, 19, 0.3)',
               padding: '1rem',
               display: 'flex',
               flexDirection: 'column',
@@ -256,18 +273,17 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
               <button
                 onClick={() => setLocation('gurgaon')}
                 style={{
-                  padding: '10px 20px',
-                  borderRadius: '25px',
-                  border: location === 'gurgaon' ? '2px solid #8B4513' : '2px solid #d0d0d0',
+                  padding: '6px 12px',
+                  borderRadius: '9999px',
+                  border: 'none',
                   cursor: 'pointer',
-                  background: location === 'gurgaon' ? '#8B4513' : 'rgba(255,255,255,0.9)',
-                  color: location === 'gurgaon' ? 'white' : '#666',
-                  fontSize: '0.9rem',
-                  fontWeight: '500',
-                  fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                  background:
+                    location === 'gurgaon' ? 'white' : 'transparent',
+                  color: location === 'gurgaon' ? '#8B4513' : 'white',
+                  border: 'none',
                   outline: 'none',
+                  fontWeight: location === 'gurgaon' ? '600' : '500',
+                  transition: 'all 0.3s ease',
                 }}
               >
                 Gurgaon
@@ -275,18 +291,17 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
               <button
                 onClick={() => setLocation('noida')}
                 style={{
-                  padding: '10px 20px',
-                  borderRadius: '25px',
-                  border: location === 'noida' ? '2px solid #8B4513' : '2px solid #d0d0d0',
+                  padding: '6px 12px',
+                  borderRadius: '9999px',
+                  border: 'none',
                   cursor: 'pointer',
-                  background: location === 'noida' ? '#8B4513' : 'rgba(255,255,255,0.9)',
-                  color: location === 'noida' ? 'white' : '#666',
-                  fontSize: '0.9rem',
-                  fontWeight: '500',
-                  fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
+                  background:
+                    location === 'noida' ? 'white' : 'transparent',
+                  color: location === 'noida' ? '#8B4513' : 'white',
+                  border: 'none',
                   outline: 'none',
+                  fontWeight: location === 'noida' ? '600' : '500',
+                  transition: 'all 0.3s ease',
                 }}
               >
                 Noida
@@ -303,10 +318,21 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                   fontFamily:
                     '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
                   fontWeight: '500',
-                  color: '#333',
+                  color: 'white',
                   textDecoration: 'none',
                   padding: '0.75rem 0',
-                  borderBottom: '1px solid rgba(0,0,0,0.1)',
+                  borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
+                  transition: 'all 0.3s ease',
+                }}
+                onMouseOver={(e) => {
+                  const target = e.target as HTMLAnchorElement
+                  target.style.color = '#F5F5F5'
+                  target.style.paddingLeft = '0.5rem'
+                }}
+                onMouseOut={(e) => {
+                  const target = e.target as HTMLAnchorElement
+                  target.style.color = 'white'
+                  target.style.paddingLeft = '0'
                 }}
               >
                 {item.name}

@@ -423,6 +423,52 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
 
   return (
     <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '2rem 1rem' }}>
+      {/* Back Button */}
+      <div style={{ marginBottom: '1.5rem' }}>
+        <button
+          onClick={() => window.history.back()}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            background: 'transparent',
+            border: '2px solid #8B4513',
+            borderRadius: '8px',
+            padding: '0.75rem 1.5rem',
+            color: '#8B4513',
+            fontSize: '1rem',
+            fontWeight: '500',
+            cursor: 'pointer',
+            transition: 'all 0.3s ease',
+            fontFamily: 'sans-serif'
+          }}
+          onMouseOver={(e) => {
+            e.currentTarget.style.background = '#8B4513';
+            e.currentTarget.style.color = 'white';
+            e.currentTarget.style.transform = 'translateX(-2px)';
+          }}
+          onMouseOut={(e) => {
+            e.currentTarget.style.background = 'transparent';
+            e.currentTarget.style.color = '#8B4513';
+            e.currentTarget.style.transform = 'translateX(0)';
+          }}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Back to Properties
+        </button>
+      </div>
+
       {/* Header Section */}
       <div style={{ marginBottom: '2rem' }}>
         <h1 style={{
@@ -446,7 +492,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             fontSize: '1.1rem',
           }}>{property.location}</p>
           <span style={{
-            background: '#D4AF37',
+            background: '#8B4513',
             color: 'white',
             padding: '4px 12px',
             borderRadius: '20px',
@@ -459,105 +505,22 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
         </div>
       </div>
 
-      {/* Image Gallery Grid with Navigation - Keep Original */}
+      {/* Image Gallery - New Layout matching the image */}
       <div style={{ marginBottom: '2rem', position: 'relative' }}>
-        {/* Navigation Buttons */}
-        {property.images.length > 4 && (
-          <>
-            <button
-              onClick={prevGridImage}
-              disabled={gridCurrentIndex === 0}
-              style={{
-                position: 'absolute',
-                left: '-15px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 10,
-                background: 'rgba(255, 255, 255, 0.9)',
-                border: '1px solid rgba(0, 0, 0, 0.1)',
-                borderRadius: '50%',
-                width: '40px',
-                height: '40px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: gridCurrentIndex === 0 ? 'not-allowed' : 'pointer',
-                opacity: gridCurrentIndex === 0 ? 0.5 : 1,
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-                transition: 'all 0.3s ease',
-                fontSize: '18px',
-                color: '#8B4513'
-              }}
-              onMouseOver={(e) => {
-                if (gridCurrentIndex !== 0) {
-                  const target = e.target as HTMLButtonElement;
-                  target.style.transform = 'translateY(-50%) scale(1.1)';
-                  target.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.2)';
-                }
-              }}
-              onMouseOut={(e) => {
-                const target = e.target as HTMLButtonElement;
-                target.style.transform = 'translateY(-50%) scale(1)';
-                target.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.15)';
-              }}
-            >
-              ‹
-            </button>
-            
-            <button
-              onClick={nextGridImage}
-              disabled={gridCurrentIndex >= Math.max(0, property.images.length - 4)}
-              style={{
-                position: 'absolute',
-                right: '-15px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 10,
-                background: 'rgba(255, 255, 255, 0.9)',
-                border: '1px solid rgba(0, 0, 0, 0.1)',
-                borderRadius: '50%',
-                width: '40px',
-                height: '40px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: gridCurrentIndex >= Math.max(0, property.images.length - 4) ? 'not-allowed' : 'pointer',
-                opacity: gridCurrentIndex >= Math.max(0, property.images.length - 4) ? 0.5 : 1,
-                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-                transition: 'all 0.3s ease',
-                fontSize: '18px',
-                color: '#8B4513'
-              }}
-              onMouseOver={(e) => {
-                if (gridCurrentIndex < Math.max(0, property.images.length - 4)) {
-                  const target = e.target as HTMLButtonElement;
-                  target.style.transform = 'translateY(-50%) scale(1.1)';
-                  target.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.2)';
-                }
-              }}
-              onMouseOut={(e) => {
-                const target = e.target as HTMLButtonElement;
-                target.style.transform = 'translateY(-50%) scale(1)';
-                target.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.15)';
-              }}
-            >
-              ›
-            </button>
-          </>
-        )}
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '2fr 1fr',
-          gap: '0.75rem',
-          height: '450px',
-          borderRadius: '12px',
-          overflow: 'hidden',
-          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'
-        }}>
-          {/* Main Large Image */}
+        <div 
+          className="image-gallery-container"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '2fr 1fr',
+            gap: '0.75rem',
+            height: '500px',
+            borderRadius: '12px',
+            overflow: 'hidden',
+            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.1)'
+          }}>
+          {/* Main Large Image - Left Side */}
           <div
-            onClick={() => openImageModal(getGridImages()[0], gridCurrentIndex)}
+            onClick={() => openImageModal(property.images[0], 0)}
             style={{
               position: 'relative',
               height: '100%',
@@ -575,7 +538,7 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
             }}
           >
             <img
-              src={getGridImages()[0]}
+              src={property.images[0]}
               alt="Main property image"
               style={{
                 width: '100%',
@@ -584,33 +547,20 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                 objectPosition: 'center'
               }}
             />
-            {/* Image overlay with info */}
-            <div style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              background: 'linear-gradient(transparent, rgba(0,0,0,0.7))',
-              color: 'white',
-              padding: '1rem',
-              transform: 'translateY(100%)',
-              transition: 'transform 0.3s ease'
-            }} className="image-info-overlay">
-              <p style={{ margin: 0, fontSize: '0.9rem', fontWeight: '500' }}>Click to view full image</p>
-            </div>
           </div>
 
-          {/* Right Side - Smaller Images */}
+          {/* Right Side - Two Images Stacked */}
           <div style={{
             display: 'grid',
             gridTemplateRows: '1fr 1fr',
             gap: '0.75rem',
-            height: '100%'
+            height: '100%',
+            minHeight: '0'
           }}>
             {/* Top Right Image */}
-            {getGridImages()[1] && (
+            {property.images[1] && (
               <div
-                onClick={() => openImageModal(getGridImages()[1], gridCurrentIndex + 1)}
+                onClick={() => openImageModal(property.images[1], 1)}
                 style={{
                   position: 'relative',
                   height: '100%',
@@ -628,8 +578,8 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
                 }}
               >
                 <img
-                  src={getGridImages()[1]}
-                  alt={`Property image ${gridCurrentIndex + 2}`}
+                  src={property.images[1]}
+                  alt="Property image 2"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -640,123 +590,107 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
               </div>
             )}
 
-            {/* Bottom Right - Two Small Images */}
-            <div style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
-              gap: '0.75rem',
-              height: '100%'
-            }}>
-              {/* Bottom Left Small */}
-              {getGridImages()[2] && (
-                <div
-                  onClick={() => openImageModal(getGridImages()[2], gridCurrentIndex + 2)}
+            {/* Bottom Right Image with +3 More overlay */}
+            {property.images[2] && (
+              <div
+                onClick={() => openImageModal(property.images[2], 2)}
+                style={{
+                  position: 'relative',
+                  height: '100%',
+                  minHeight: '200px',
+                  cursor: 'pointer',
+                  transition: 'transform 0.3s ease',
+                  borderRadius: '0 0 12px 0',
+                  overflow: 'hidden',
+                  background: '#f8f8f8'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.transform = 'scale(1.02)'
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.transform = 'scale(1)'
+                }}
+              >
+                <img
+                  src={property.images[2]}
+                  alt="Property image 3"
                   style={{
-                    position: 'relative',
+                    width: '100%',
                     height: '100%',
-                    cursor: 'pointer',
-                    transition: 'transform 0.3s ease',
-                    borderRadius: '0 0 0 12px',
-                    overflow: 'hidden',
-                    background: '#f8f8f8'
+                    objectFit: 'cover',
+                    objectPosition: 'center'
                   }}
-                  onMouseOver={(e) => {
-                    e.currentTarget.style.transform = 'scale(1.02)'
-                  }}
-                  onMouseOut={(e) => {
-                    e.currentTarget.style.transform = 'scale(1)'
-                  }}
-                >
-                  <img
-                    src={getGridImages()[2]}
-                    alt={`Property image ${gridCurrentIndex + 3}`}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'center'
-                    }}
-                  />
-                </div>
-              )}
-
-              {/* Bottom Right Small with +More or navigation info */}
-              {getGridImages()[3] && (
-                <div
-                  onClick={() => openImageModal(getGridImages()[3], gridCurrentIndex + 3)}
-                  style={{
-                    position: 'relative',
-                    height: '100%',
-                    cursor: 'pointer',
-                    transition: 'transform 0.3s ease',
-                    borderRadius: '0 0 12px 0',
-                    overflow: 'hidden',
-                    background: '#f8f8f8'
-                  }}
-                  onMouseOver={(e) => {
-                    e.currentTarget.style.transform = 'scale(1.02)'
-                  }}
-                  onMouseOut={(e) => {
-                    e.currentTarget.style.transform = 'scale(1)'
-                  }}
-                >
-                  <img
-                    src={getGridImages()[3]}
-                    alt={`Property image ${gridCurrentIndex + 4}`}
-                    style={{
-                      width: '100%',
-                      height: '100%',
-                      objectFit: 'cover',
-                      objectPosition: 'center'
-                    }}
-                  />
-                  {/* Show total count overlay */}
-                  {property.images.length > 4 && (
+                />
+                
+                {/* +3 More Overlay */}
+                {property.images.length > 3 && (
+                  <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    background: 'rgba(0, 0, 0, 0.6)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: 'white',
+                    textAlign: 'center',
+                    zIndex: 5
+                  }}>
                     <div style={{
-                      position: 'absolute',
-                      bottom: '8px',
-                      right: '8px',
-                      background: 'rgba(0, 0, 0, 0.8)',
-                      color: 'white',
-                      padding: '4px 8px',
-                      borderRadius: '4px',
-                      fontSize: '0.8rem',
-                      fontWeight: '600'
+                      fontSize: '1.5rem',
+                      fontWeight: 'bold',
+                      marginBottom: '1rem'
                     }}>
-                      {gridCurrentIndex + 4}/{property.images.length}
+                      +{property.images.length - 3} More
                     </div>
-                  )}
-                </div>
-              )}
-            </div>
+                  </div>
+                )}
+                
+                {/* View photos button in corner */}
+                {property.images.length > 3 && (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setCurrentImageIndex(0);
+                      setSelectedImage(property.images[0]);
+                    }}
+                    style={{
+                      position: 'absolute',
+                      bottom: '12px',
+                      right: '12px',
+                      background: 'white',
+                      color: '#333',
+                      border: 'none',
+                      padding: '0.5rem 1rem',
+                      borderRadius: '6px',
+                      fontSize: '0.9rem',
+                      fontWeight: '600',
+                      cursor: 'pointer',
+                      transition: 'all 0.3s ease',
+                      boxShadow: '0 2px 8px rgba(0, 0, 0, 0.2)',
+                      zIndex: 20
+                    }}
+                    onMouseOver={(e) => {
+                      e.currentTarget.style.background = '#f0f0f0';
+                      e.currentTarget.style.transform = 'scale(1.05)';
+                      e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.3)';
+                    }}
+                    onMouseOut={(e) => {
+                      e.currentTarget.style.background = 'white';
+                      e.currentTarget.style.transform = 'scale(1)';
+                      e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.2)';
+                    }}
+                  >
+                    View photos
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
-        
-        {/* Navigation dots */}
-        {property.images.length > 4 && (
-          <div style={{
-            display: 'flex',
-            justifyContent: 'center',
-            gap: '8px',
-            marginTop: '1rem'
-          }}>
-            {Array.from({ length: Math.ceil(property.images.length / 4) }, (_, index) => (
-              <button
-                key={index}
-                onClick={() => setGridCurrentIndex(index * 4)}
-                style={{
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  border: 'none',
-                  cursor: 'pointer',
-                  background: Math.floor(gridCurrentIndex / 4) === index ? '#8B4513' : 'rgba(139, 69, 19, 0.3)',
-                  transition: 'all 0.3s ease'
-                }}
-              />
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Main Content with Sidebar - Starting from About This Venue */}
@@ -1260,11 +1194,27 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
         <ImageModal 
           imageSrc={selectedImage} 
           onClose={closeImageModal}
+          onNext={nextImage}
+          onPrev={prevImage}
+          currentIndex={currentImageIndex}
+          totalImages={property.images.length}
         />
       )}
       
       {/* Responsive Design */}
       <style jsx>{`
+        @media (max-width: 1024px) {
+          .property-layout {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+          }
+          
+          .sticky-sidebar {
+            position: relative !important;
+            top: auto !important;
+          }
+        }
+        
         @media (max-width: 768px) {
           .property-layout {
             grid-template-columns: 1fr !important;
@@ -1283,6 +1233,18 @@ export default function PropertyDetails({ propertyId }: PropertyDetailsProps) {
           
           .form-grid {
             grid-template-columns: 1fr !important;
+          }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1200px) {
+          .image-gallery-container {
+            height: 450px !important;
+          }
+        }
+        
+        @media (min-width: 1201px) {
+          .image-gallery-container {
+            height: 500px !important;
           }
         }
       `}</style>

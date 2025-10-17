@@ -126,7 +126,7 @@ const ClientReview = () => {
           <div style={{
             width: '6rem',
             height: '2px',
-            background: '#D4AF37',
+            background: '#8B4513',
             margin: '0 auto 1rem',
             fontFamily: 'Peach Brown,sans-serif'
           }}></div>
@@ -149,7 +149,7 @@ const ClientReview = () => {
               left: '-50px',
               top: '50%',
               transform: 'translateY(-50%)',
-              background: '#D4AF37',
+              background: '#8B4513',
               color: 'white',
               border: 'none',
               borderRadius: '50%',
@@ -169,7 +169,7 @@ const ClientReview = () => {
               e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)'
             }}
             onMouseOut={(e) => {
-              e.currentTarget.style.background = '#D4AF37'
+              e.currentTarget.style.background = '#8B4513'
               e.currentTarget.style.transform = 'translateY(-50%) scale(1)'
             }}
           >
@@ -186,7 +186,7 @@ const ClientReview = () => {
               right: '-50px',
               top: '50%',
               transform: 'translateY(-50%)',
-              background: '#D4AF37',
+              background: '#8B4513',
               color: 'white',
               border: 'none',
               borderRadius: '50%',
@@ -206,7 +206,7 @@ const ClientReview = () => {
               e.currentTarget.style.transform = 'translateY(-50%) scale(1.1)'
             }}
             onMouseOut={(e) => {
-              e.currentTarget.style.background = '#D4AF37'
+              e.currentTarget.style.background = '#8B4513'
               e.currentTarget.style.transform = 'translateY(-50%) scale(1)'
             }}
           >
@@ -264,7 +264,7 @@ const ClientReview = () => {
                       width: '100%',
                       position: 'relative',
                       cursor: !isCenter ? 'pointer' : 'default',
-                      border: isCenter ? '2px solid #D4AF37' : '1px solid #f0f0f0'
+                      border: isCenter ? '2px solid #8B4513' : '1px solid #f0f0f0'
                     }}
                   >
                     {/* Platform Logo */}
@@ -275,7 +275,7 @@ const ClientReview = () => {
                       borderRadius: '50%',
                       overflow: 'hidden',
                       margin: '0 auto',
-                      border: '3px solid #D4AF37',
+                      border: '3px solid #8B4513',
                       transition: 'all 0.6s ease'
                     }}>
                       <img 
@@ -333,7 +333,7 @@ const ClientReview = () => {
                       </p>
                       <p style={{
                         fontSize: isCenter ? '0.9rem' : '0.8rem',
-                        color: '#D4AF37',
+                        color: '#8B4513',
                         margin: '0.25rem 0 0',
                         fontWeight: '500',
                         transition: 'all 0.6s ease'
@@ -364,7 +364,7 @@ const ClientReview = () => {
                   height: '12px',
                   borderRadius: '6px',
                   border: 'none',
-                  background: currentIndex === index ? '#D4AF37' : '#ddd',
+                  background: currentIndex === index ? '#8B4513' : '#ddd',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease'
                 }}

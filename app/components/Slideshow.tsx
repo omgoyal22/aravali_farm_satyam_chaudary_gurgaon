@@ -22,7 +22,7 @@ const Slideshow = () => {
   }, [slides.length])
 
   return (
-    <div className="slideshow-container" style={{ position: 'relative', height: '100vh', overflow: 'hidden' }}>
+    <div className="slideshow-container" style={{ position: 'relative', height: '80vh', marginTop: '120px', marginLeft: '5%', marginRight: '5%', overflow: 'hidden', borderRadius: '20px' }}>
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -92,11 +92,11 @@ const Slideshow = () => {
               <div style={{
                 width: '8rem',
                 height: '1px',
-                background: '#D4AF37',
+                background: '#8B4513',
                 marginBottom: '1rem'
               }}></div>
               <p style={{
-                color: '#D4AF37',
+                color: '#8B4513',
                 fontSize: 'clamp(1rem, 3vw, 1.25rem)',
                 letterSpacing: '0.1em',
                 fontWeight: '300'
@@ -108,25 +108,33 @@ const Slideshow = () => {
 
           <button
             style={{
-              background: '#D4AF37',
+              background: '#8B4513',
               color: 'white',
               padding: '0.75rem 2rem',
               fontSize: '1.125rem',
               fontWeight: '500',
               border: 'none',
               cursor: 'pointer',
-              transition: 'all 0.3s ease'
+              transition: 'all 0.3s ease',
+              borderRadius: '8px'
             }}
             onMouseOver={(e) => {
               const target = e.target as HTMLButtonElement
-              target.style.background = '#B8941F'
+              target.style.background = '#A0522D'
+              target.style.transform = 'translateY(-2px)'
+              target.style.boxShadow = '0 8px 25px rgba(139, 69, 19, 0.3)'
             }}
             onMouseOut={(e) => {
               const target = e.target as HTMLButtonElement
-              target.style.background = '#D4AF37'
+              target.style.background = '#8B4513'
+              target.style.transform = 'translateY(0)'
+              target.style.boxShadow = 'none'
+            }}
+            onClick={() => {
+              window.open('https://wa.me/917903962473?text=Hi! I would like to book a stay at Aravali Farm. Please provide me with more details.', '_blank')
             }}
           >
-            Book Now
+            📱 Book Now
           </button>
         </div>
       </div>
@@ -156,6 +164,81 @@ const Slideshow = () => {
           />
         ))}
       </div>
+      
+      {/* Responsive Design */}
+      <style jsx>{`
+        /* Slideshow responsive styles */
+        @media (max-width: 1024px) {
+          div[style*="height: 80vh"] {
+            height: 70vh !important;
+          }
+          
+          div[style*="marginTop: 120px"] {
+            margin-top: 100px !important;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          div[style*="height: 80vh"] {
+            height: 60vh !important;
+          }
+          
+          div[style*="marginTop: 120px"] {
+            margin-top: 80px !important;
+          }
+          
+          div[style*="marginLeft: 5%"] {
+            margin-left: 2% !important;
+          }
+          
+          div[style*="marginRight: 5%"] {
+            margin-right: 2% !important;
+          }
+          
+          h1[style*="fontSize: clamp(3rem, 8vw, 6rem)"] {
+            font-size: clamp(2rem, 6vw, 4rem) !important;
+          }
+          
+          p[style*="fontSize: clamp(1.2rem, 3vw, 1.8rem)"] {
+            font-size: clamp(1rem, 2.5vw, 1.4rem) !important;
+          }
+          
+          button[style*="fontSize: clamp(1rem, 2.5vw, 1.3rem)"] {
+            font-size: clamp(0.9rem, 2vw, 1.1rem) !important;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          div[style*="height: 80vh"] {
+            height: 50vh !important;
+          }
+          
+          div[style*="marginTop: 120px"] {
+            margin-top: 70px !important;
+          }
+          
+          div[style*="marginLeft: 5%"] {
+            margin-left: 1% !important;
+          }
+          
+          div[style*="marginRight: 5%"] {
+            margin-right: 1% !important;
+          }
+          
+          h1[style*="fontSize: clamp(3rem, 8vw, 6rem)"] {
+            font-size: clamp(1.5rem, 5vw, 3rem) !important;
+          }
+          
+          p[style*="fontSize: clamp(1.2rem, 3vw, 1.8rem)"] {
+            font-size: clamp(0.9rem, 2vw, 1.2rem) !important;
+          }
+          
+          button[style*="fontSize: clamp(1rem, 2.5vw, 1.3rem)"] {
+            font-size: clamp(0.8rem, 1.8vw, 1rem) !important;
+            padding: 0.8rem 1.5rem !important;
+          }
+        }
+      `}</style>
     </div>
   )
 }

@@ -6,51 +6,129 @@ import Footer from '@/app/components/Footer'
 import ImageModal from '@/app/components/ImageModal'
 import ScrollToTopButton from '@/app/components/ScrollToTopButton'
 
+interface Property {
+  id: number;
+  title: string;
+  location: string;
+  price: string;
+  bedrooms: number;
+  bathrooms: number;
+  images: string[];
+  description: string;
+}
+
 export default function AlbumPage() {
   const [location, setLocation] = useState<'gurgaon' | 'noida'>('gurgaon')
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const [selectedProperty, setSelectedProperty] = useState<Property | null>(null)
 
-  // Sample images - replace with your actual images
-  const images = [
-    { id: 1, src: '/WaterFountain1.jpg', alt: 'Water Fountain View', category: 'Exterior' },
-    { id: 2, src: '/King_Room61.jpg', alt: 'King Room Interior', category: 'Rooms' },
-    { id: 3, src: '/LivingRoom31.jpg', alt: 'Living Room', category: 'Interior' },
-    { id: 4, src: '/SittingArea21.jpg', alt: 'Pool Sitting Area', category: 'Recreation' },
-    { id: 5, src: '/TVunit.JPG', alt: 'TV Unit', category: 'Interior' },
-    { id: 6, src: '/images/birthday.jpeg', alt: 'Birthday Celebration', category: 'Events' },
-    { id: 7, src: '/images/PoolLaw.jpeg', alt: 'Pool Lawn Area', category: 'Recreation' },
-    // Add more images as needed
-    { id: 8, src: '/WaterFountain1.jpg', alt: 'Garden View 1', category: 'Exterior' },
-    { id: 9, src: '/King_Room61.jpg', alt: 'Room Setup 1', category: 'Rooms' },
-    { id: 10, src: '/LivingRoom31.jpg', alt: 'Common Area 1', category: 'Interior' },
-    { id: 11, src: '/SittingArea21.jpg', alt: 'Outdoor Seating 1', category: 'Recreation' },
-    { id: 12, src: '/TVunit.JPG', alt: 'Entertainment Area 1', category: 'Interior' },
-    { id: 13, src: '/images/birthday.jpeg', alt: 'Event Setup 1', category: 'Events' },
-    { id: 14, src: '/images/PoolLaw.jpeg', alt: 'Pool Area 1', category: 'Recreation' },
-    { id: 15, src: '/WaterFountain1.jpg', alt: 'Garden View 2', category: 'Exterior' },
+  // Different properties with their image collections
+  const properties: Property[] = [
+    {
+      id: 1,
+      title: "Aravali Farm - Luxury Villa with Pool",
+      location: "Gurgaon · Sector 135",
+      price: "₹25,000 / night",
+      bedrooms: 3,
+      bathrooms: 3,
+      images: [
+        "/images/noida1.jpg",
+        "/King_Room61.jpg",
+        "/LivingRoom31.jpg",
+        "/SittingArea21.jpg",
+        "/Kitchen 2.JPG",
+        "/Pool WIth Water Front View .png",
+        "/WaterFountain1.jpg",
+        "/TVunit.JPG"
+      ],
+      description: "Experience luxury in our premium Aravali Farm villa with stunning pool views and modern amenities."
+    },
+    {
+      id: 2,
+      title: "Night Farmhouse - Evening Paradise",
+      location: "Noida · Sector 135",
+      price: "₹22,000 / night",
+      bedrooms: 2,
+      bathrooms: 2,
+      images: [
+        "/images/noida2.jpg",
+        "/King_Room6.JPG",
+        "/Living Room 3.JPG",
+        "/Sitting Area 2.JPG",
+        "/Kitchen 3.JPG",
+        "/Pool WIth Water Front View  (1).png",
+        "/images/birthday.jpeg",
+        "/images/PoolLaw.jpeg"
+      ],
+      description: "Perfect for evening gatherings with beautiful night lighting and cozy interiors."
+    },
+    {
+      id: 3,
+      title: "Penthouse Suite - Modern Luxury",
+      location: "Gurgaon · Sector 137",
+      price: "₹35,000 / night",
+      bedrooms: 4,
+      bathrooms: 4,
+      images: [
+        "/images/noida3.jpg",
+        "/King_Room6 (1).jpg",
+        "/LivingRoom31.jpg",
+        "/SittingArea21.jpg",
+        "/Kitchen 2.JPG",
+        "/Pool WIth Water Front View .png",
+        "/WaterFountain1.jpg",
+        "/TVunit.JPG"
+      ],
+      description: "Ultimate luxury penthouse with panoramic views and premium amenities."
+    },
+    {
+      id: 4,
+      title: "Garden Villa - Nature's Retreat",
+      location: "Noida · Sector 135",
+      price: "₹18,000 / night",
+      bedrooms: 2,
+      bathrooms: 2,
+      images: [
+        "/images/noida1.jpg",
+        "/King_Room61.jpg",
+        "/LivingRoom31.jpg",
+        "/SittingArea21.jpg",
+        "/Kitchen 2.JPG",
+        "/Pool WIth Water Front View .png",
+        "/WaterFountain1.jpg",
+        "/TVunit.JPG"
+      ],
+      description: "Surrounded by lush gardens, perfect for a peaceful retreat in nature."
+    }
   ]
 
-  const openModal = (imageSrc: string) => {
-    const index = images.findIndex(img => img.src === imageSrc)
+  const openModal = (imageSrc: string, property: Property) => {
+    const index = property.images.findIndex(img => img === imageSrc)
     setCurrentImageIndex(index)
     setSelectedImage(imageSrc)
+    setSelectedProperty(property)
   }
 
   const closeModal = () => {
     setSelectedImage(null)
+    setSelectedProperty(null)
   }
 
   const nextImage = () => {
-    const nextIndex = (currentImageIndex + 1) % images.length
-    setCurrentImageIndex(nextIndex)
-    setSelectedImage(images[nextIndex].src)
+    if (selectedProperty) {
+      const nextIndex = (currentImageIndex + 1) % selectedProperty.images.length
+      setCurrentImageIndex(nextIndex)
+      setSelectedImage(selectedProperty.images[nextIndex])
+    }
   }
 
   const prevImage = () => {
-    const prevIndex = currentImageIndex === 0 ? images.length - 1 : currentImageIndex - 1
-    setCurrentImageIndex(prevIndex)
-    setSelectedImage(images[prevIndex].src)
+    if (selectedProperty) {
+      const prevIndex = currentImageIndex === 0 ? selectedProperty.images.length - 1 : currentImageIndex - 1
+      setCurrentImageIndex(prevIndex)
+      setSelectedImage(selectedProperty.images[prevIndex])
+    }
   }
 
   return (
@@ -61,11 +139,11 @@ export default function AlbumPage() {
         paddingTop: '80px', // Account for fixed navigation
         minHeight: '100vh'
       }}>
-        {/* Album Header */}
+        {/* Simple Photo Album Header */}
         <section style={{
-          padding: '4rem 0 2rem',
-          background: 'linear-gradient(135deg, #8B4513 0%, #D4AF37 100%)',
-          color: 'white',
+          paddingTop: '80px',
+          paddingBottom: '1rem',
+          background: 'white',
           textAlign: 'center'
         }}>
           <div style={{
@@ -74,34 +152,19 @@ export default function AlbumPage() {
             padding: '0 1rem'
           }}>
             <h1 style={{
-              fontSize: 'clamp(2.5rem, 6vw, 4rem)',
-              marginBottom: '1rem',
-              letterSpacing: '0.05em',
-              fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-              fontWeight: '400'
+              fontSize: 'clamp(2rem, 5vw, 3rem)',
+              fontWeight: '600',
+              textAlign: 'center',
+              marginBottom: '0',
+              color: '#8B4513',
+              fontFamily: 'sans-serif'
             }}>
               Photo Album
             </h1>
-            <div style={{
-              width: '8rem',
-              height: '2px',
-              background: 'white',
-              margin: '0 auto 1rem'
-            }}></div>
-            <p style={{
-              fontSize: '1.125rem',
-              color: 'rgba(255,255,255,0.9)',
-              maxWidth: '600px',
-              margin: '0 auto',
-              fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-              fontWeight: '400'
-            }}>
-              Explore our beautiful venue through these stunning photographs showcasing every corner of Aravali Farm
-            </p>
           </div>
         </section>
 
-        {/* Image Grid */}
+        {/* Properties Grid */}
         <section style={{
           padding: '4rem 0',
           background: '#f8f8f8'
@@ -113,85 +176,235 @@ export default function AlbumPage() {
           }}>
             <div style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-              gap: '1.5rem',
-              justifyContent: 'center'
-            }} className="album-grid">
-              {images.map((image) => (
-                <div 
-                  key={image.id}
-                  onClick={() => openModal(image.src)}
+              gap: '3rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(600px, 1fr))',
+              justifyContent: 'center',
+              width: '100%',
+              maxWidth: '100%',
+              boxSizing: 'border-box'
+            }}>
+              {properties.map((property) => (
+                <div
+                  key={property.id}
                   style={{
-                    position: 'relative',
-                    borderRadius: '12px',
+                    background: 'white',
+                    borderRadius: '16px',
                     overflow: 'hidden',
-                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-                    cursor: 'pointer',
-                    transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                    background: 'white'
+                    boxShadow: '0 8px 25px rgba(0, 0, 0, 0.1)',
+                    border: '1px solid #f0f0f0',
+                    transition: 'all 0.3s ease',
+                    position: 'relative'
                   }}
                   onMouseOver={(e) => {
-                    const target = e.currentTarget as HTMLDivElement;
-                    target.style.transform = 'translateY(-5px)';
-                    target.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.2)';
+                    e.currentTarget.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.15)';
+                    e.currentTarget.style.transform = 'translateY(-3px)';
                   }}
                   onMouseOut={(e) => {
-                    const target = e.currentTarget as HTMLDivElement;
-                    target.style.transform = 'translateY(0)';
-                    target.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+                    e.currentTarget.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.1)';
+                    e.currentTarget.style.transform = 'translateY(0)';
                   }}
                 >
+                  {/* Simple Property Name */}
                   <div style={{
-                    aspectRatio: '4/3',
-                    position: 'relative',
-                    overflow: 'hidden'
+                    padding: '1.5rem 1.5rem 1rem',
+                    background: '#8B4513',
+                    color: 'white',
+                    textAlign: 'center'
                   }}>
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        objectPosition: 'center',
-                        transition: 'transform 0.3s ease'
-                      }}
-                      onMouseOver={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.style.transform = 'scale(1.05)';
-                      }}
-                      onMouseOut={(e) => {
-                        const target = e.target as HTMLImageElement;
-                        target.style.transform = 'scale(1)';
-                      }}
-                    />
-                    
-                    {/* Image overlay */}
+                    <h3 style={{
+                      fontSize: '1.5rem',
+                      fontWeight: '600',
+                      margin: 0,
+                      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'
+                    }}>
+                      {property.title}
+                    </h3>
+                  </div>
+
+                  {/* Simple Image Grid */}
+                  <div style={{
+                    padding: '1.5rem',
+                    cursor: 'pointer'
+                  }}>
                     <div style={{
-                      position: 'absolute',
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      background: 'linear-gradient(transparent, rgba(0,0,0,0.7))',
-                      color: 'white',
-                      padding: '1rem',
-                      transform: 'translateY(100%)',
-                      transition: 'transform 0.3s ease'
-                    }} className="image-overlay">
-                      <p style={{
-                        margin: 0,
-                        fontSize: '1rem',
-                        fontWeight: '500'
+                      display: 'grid',
+                      gridTemplateColumns: '2fr 1fr',
+                      gap: '0.5rem',
+                      height: '400px',
+                      borderRadius: '8px',
+                      overflow: 'hidden'
+                    }}>
+                      {/* Main Large Image - Left Side */}
+                      <div
+                        onClick={() => openModal(property.images[0], property)}
+                        style={{
+                          position: 'relative',
+                          height: '100%',
+                          cursor: 'pointer',
+                          transition: 'transform 0.3s ease',
+                          borderRadius: '8px 0 0 8px',
+                          overflow: 'hidden',
+                          background: '#f8f8f8'
+                        }}
+                        onMouseOver={(e) => {
+                          e.currentTarget.style.transform = 'scale(1.02)'
+                        }}
+                        onMouseOut={(e) => {
+                          e.currentTarget.style.transform = 'scale(1)'
+                        }}
+                      >
+                        <img
+                          src={property.images[0]}
+                          alt="Main property image"
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            objectPosition: 'center'
+                          }}
+                        />
+                      </div>
+
+                      {/* Right Side - Two Images Stacked */}
+                      <div style={{
+                        display: 'grid',
+                        gridTemplateRows: '1fr 1fr',
+                        gap: '0.5rem',
+                        height: '100%',
+                        minHeight: '0'
                       }}>
-                        {image.alt}
-                      </p>
-                      <p style={{
-                        margin: '0.25rem 0 0',
-                        fontSize: '0.875rem',
-                        color: '#D4AF37'
-                      }}>
-                        {image.category}
-                      </p>
+                        {/* Top Right Image */}
+                        {property.images[1] && (
+                          <div
+                            onClick={() => openModal(property.images[1], property)}
+                            style={{
+                              position: 'relative',
+                              height: '100%',
+                              cursor: 'pointer',
+                              transition: 'transform 0.3s ease',
+                              borderRadius: '0 8px 0 0',
+                              overflow: 'hidden',
+                              background: '#f8f8f8'
+                            }}
+                            onMouseOver={(e) => {
+                              e.currentTarget.style.transform = 'scale(1.02)'
+                            }}
+                            onMouseOut={(e) => {
+                              e.currentTarget.style.transform = 'scale(1)'
+                            }}
+                          >
+                            <img
+                              src={property.images[1]}
+                              alt="Property image 2"
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'cover',
+                                objectPosition: 'center'
+                              }}
+                            />
+                          </div>
+                        )}
+
+                        {/* Bottom Right Image with +3 More overlay */}
+                        {property.images[2] && (
+                          <div
+                            onClick={() => openModal(property.images[2], property)}
+                            style={{
+                              position: 'relative',
+                              height: '100%',
+                              minHeight: '180px',
+                              cursor: 'pointer',
+                              transition: 'transform 0.3s ease',
+                              borderRadius: '0 0 8px 0',
+                              overflow: 'hidden',
+                              background: '#f8f8f8'
+                            }}
+                            onMouseOver={(e) => {
+                              e.currentTarget.style.transform = 'scale(1.02)'
+                            }}
+                            onMouseOut={(e) => {
+                              e.currentTarget.style.transform = 'scale(1)'
+                            }}
+                          >
+                            <img
+                              src={property.images[2]}
+                              alt="Property image 3"
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'cover',
+                                objectPosition: 'center'
+                              }}
+                            />
+                            
+                            {/* +3 More Overlay */}
+                            {property.images.length > 3 && (
+                              <div style={{
+                                position: 'absolute',
+                                top: 0,
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                background: 'rgba(0, 0, 0, 0.6)',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                color: 'white',
+                                textAlign: 'center',
+                                zIndex: 5
+                              }}>
+                                <div style={{
+                                  fontSize: '1.2rem',
+                                  fontWeight: 'bold',
+                                  marginBottom: '0.5rem'
+                                }}>
+                                  +{property.images.length - 3} More
+                                </div>
+                              </div>
+                            )}
+                            
+                            {/* View photos button in corner */}
+                            {property.images.length > 3 && (
+                              <button
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  openModal(property.images[0], property);
+                                }}
+                                style={{
+                                  position: 'absolute',
+                                  bottom: '8px',
+                                  right: '8px',
+                                  background: 'white',
+                                  color: '#333',
+                                  border: 'none',
+                                  padding: '0.4rem 0.8rem',
+                                  borderRadius: '4px',
+                                  fontSize: '0.8rem',
+                                  fontWeight: '600',
+                                  cursor: 'pointer',
+                                  transition: 'all 0.3s ease',
+                                  boxShadow: '0 2px 6px rgba(0, 0, 0, 0.2)',
+                                  zIndex: 20
+                                }}
+                                onMouseOver={(e) => {
+                                  e.currentTarget.style.background = '#f0f0f0';
+                                  e.currentTarget.style.transform = 'scale(1.05)';
+                                  e.currentTarget.style.boxShadow = '0 3px 8px rgba(0, 0, 0, 0.3)';
+                                }}
+                                onMouseOut={(e) => {
+                                  e.currentTarget.style.background = 'white';
+                                  e.currentTarget.style.transform = 'scale(1)';
+                                  e.currentTarget.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.2)';
+                                }}
+                              >
+                                View photos
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -202,14 +415,14 @@ export default function AlbumPage() {
       </div>
 
       {/* Fullscreen Image Modal */}
-      {selectedImage && (
+      {selectedImage && selectedProperty && (
         <ImageModal 
           imageSrc={selectedImage} 
           onClose={closeModal}
           onNext={nextImage}
           onPrev={prevImage}
           currentIndex={currentImageIndex}
-          totalImages={images.length}
+          totalImages={selectedProperty.images.length}
         />
       )}
 
@@ -218,13 +431,91 @@ export default function AlbumPage() {
       {/* Scroll to Top Button - appears only when footer is visible */}
       <ScrollToTopButton />
 
+      {/* Responsive Design */}
       <style jsx>{`
-        .image-overlay {
-          transform: translateY(100%);
+        /* Album page responsive styles */
+        @media (max-width: 1024px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(600px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+          }
+          
+          div[style*="padding: 4rem 0"] {
+            padding: 3rem 0 !important;
+          }
         }
         
-        div:hover .image-overlay {
-          transform: translateY(0);
+        @media (max-width: 768px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(600px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="gridTemplateColumns: 2fr 1fr"] {
+            grid-template-columns: 1fr !important;
+            height: 300px !important;
+          }
+          
+          div[style*="gridTemplateRows: 1fr 1fr"] {
+            grid-template-rows: 1fr !important;
+            height: 150px !important;
+          }
+          
+          div[style*="padding: 4rem 0"] {
+            padding: 2rem 0 !important;
+          }
+          
+          h1[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
+          }
+          
+          div[style*="padding: 1.5rem"] {
+            padding: 1rem !important;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(600px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="gridTemplateColumns: 2fr 1fr"] {
+            height: 250px !important;
+          }
+          
+          div[style*="gridTemplateRows: 1fr 1fr"] {
+            height: 125px !important;
+          }
+          
+          div[style*="padding: 4rem 0"] {
+            padding: 1.5rem 0 !important;
+          }
+          
+          div[style*="padding: 1.5rem"] {
+            padding: 0.75rem !important;
+          }
+          
+          h1[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1.25rem, 3vw, 2rem) !important;
+          }
+        }
+        
+        /* Laptop view optimizations */
+        @media (min-width: 769px) and (max-width: 1200px) {
+          div[style*="gridTemplateColumns: 2fr 1fr"] {
+            height: 450px !important;
+          }
+        }
+        
+        @media (min-width: 1201px) {
+          div[style*="gridTemplateColumns: 2fr 1fr"] {
+            height: 400px !important;
+          }
         }
       `}</style>
     </main>

@@ -44,78 +44,85 @@ export default function ContactPage() {
     }}>
       <Navigationforgallery location={location} setLocation={setLocation} />
       
-      {/* Hero Section */}
+      {/* Simple Header Section */}
       <section style={{
         paddingTop: '120px',
-        paddingBottom: '4rem',
-        background: 'linear-gradient(135deg, #8B4513 0%, #D4AF37 100%)',
-        color: 'white',
+        paddingBottom: '3rem',
         textAlign: 'center'
       }}>
-        <div style={{
-          maxWidth: '1200px',
-          margin: '0 auto',
-          padding: '0 1rem'
+        <h1 style={{
+          fontSize: 'clamp(2rem, 5vw, 3rem)',
+          fontWeight: '600',
+          textAlign: 'center',
+          marginBottom: '1rem',
+          color: '#8B4513',
+          fontFamily: 'sans-serif'
         }}>
-          <h1 style={{
-            fontSize: 'clamp(2.5rem, 6vw, 4rem)',
-            marginBottom: '1rem',
-            letterSpacing: '0.05em',
-            fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-            fontWeight: '400'
-          }}>
-            Get In Touch
-          </h1>
-          <div style={{
-            width: '8rem',
-            height: '2px',
-            background: 'white',
-            margin: '0 auto 1.5rem'
-          }}></div>
-          <p style={{
-            fontSize: '1.25rem',
-            color: 'rgba(255,255,255,0.9)',
-            maxWidth: '600px',
-            margin: '0 auto',
-            fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-            fontWeight: '400'
-          }}>
-            We'd love to hear from you. Send us a message and we'll respond as soon as possible.
-          </p>
-        </div>
+          Get In Touch
+        </h1>
       </section>
 
       {/* Main Content */}
       <section style={{
-        padding: '5rem 0',
-        background: '#f8f8f8'
+        padding: '4rem 0',
+        background: '#f8f9fa',
+        position: 'relative'
       }}>
         <div style={{
           maxWidth: '1400px',
           margin: '0 auto',
-          padding: '0 1rem'
+          padding: '0 1rem',
+          width: '100%',
+          boxSizing: 'border-box'
         }}>
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(500px, 1fr))',
-            gap: '4rem',
-            alignItems: 'start'
+            gap: '3rem',
+            alignItems: 'start',
+            width: '100%',
+            maxWidth: '100%',
+            boxSizing: 'border-box'
           }}>
             {/* Contact Information */}
             <div style={{
               background: 'white',
-              borderRadius: '20px',
-              padding: '3rem',
-              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)',
-              border: '1px solid #f0f0f0'
+              borderRadius: '24px',
+              padding: '3.5rem',
+              boxShadow: '0 20px 40px rgba(139, 69, 19, 0.1)',
+              border: '1px solid rgba(139, 69, 19, 0.1)',
+              position: 'relative',
+              overflow: 'hidden'
             }}>
+              {/* Decorative background */}
+              <div style={{
+                position: 'absolute',
+                top: 0,
+                right: 0,
+                width: '200px',
+                height: '200px',
+                background: 'linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(160, 82, 45, 0.05) 100%)',
+                borderRadius: '50%',
+                transform: 'translate(50%, -50%)'
+              }}></div>
+              
               <h2 style={{
-                fontSize: '2rem',
+                fontSize: '2.2rem',
                 color: '#8B4513',
-                marginBottom: '1.5rem',
+                marginBottom: '1rem',
+                fontWeight: '600',
+                position: 'relative',
+                zIndex: 1
               }}>
                 Contact Information
               </h2>
+              <div style={{
+                width: '60px',
+                height: '3px',
+                background: 'linear-gradient(90deg, #8B4513 0%, #A0522D 100%)',
+                borderRadius: '2px',
+                marginBottom: '2rem'
+              }}></div>
               
               <div style={{
                 marginBottom: '2rem'
@@ -131,25 +138,37 @@ export default function ContactPage() {
               </div>
 
               {/* Contact Details */}
-              <div style={{ marginBottom: '2.5rem' }}>
+              <div style={{ marginBottom: '2.5rem', position: 'relative', zIndex: 1 }}>
                 <div style={{
                   display: 'flex',
                   alignItems: 'center',
                   marginBottom: '1.5rem',
-                  padding: '1rem',
-                  background: '#f8f8f8',
-                  borderRadius: '10px'
+                  padding: '1.5rem',
+                  background: 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)',
+                  borderRadius: '16px',
+                  border: '1px solid rgba(139, 69, 19, 0.1)',
+                  transition: 'all 0.3s ease',
+                  cursor: 'pointer'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 8px 25px rgba(139, 69, 19, 0.15)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
                 }}>
                   <div style={{
-                    width: '50px',
-                    height: '50px',
-                    background: '#D4AF37',
+                    width: '60px',
+                    height: '60px',
+                    background: 'linear-gradient(135deg, #8B4513 0%, #A0522D 100%)',
                     borderRadius: '50%',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    marginRight: '1rem',
-                    fontSize: '1.2rem'
+                    marginRight: '1.5rem',
+                    fontSize: '1.4rem',
+                    boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
                   }}>
                     📞
                   </div>
@@ -174,20 +193,32 @@ export default function ContactPage() {
                   display: 'flex',
                   alignItems: 'center',
                   marginBottom: '1.5rem',
-                  padding: '1rem',
-                  background: '#f8f8f8',
-                  borderRadius: '10px'
+                  padding: '1.5rem',
+                  background: 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)',
+                  borderRadius: '16px',
+                  border: '1px solid rgba(139, 69, 19, 0.1)',
+                  transition: 'all 0.3s ease',
+                  cursor: 'pointer'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 8px 25px rgba(139, 69, 19, 0.15)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
                 }}>
                   <div style={{
-                    width: '50px',
-                    height: '50px',
-                    background: '#D4AF37',
+                    width: '60px',
+                    height: '60px',
+                    background: 'linear-gradient(135deg, #8B4513 0%, #A0522D 100%)',
                     borderRadius: '50%',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    marginRight: '1rem',
-                    fontSize: '1.2rem'
+                    marginRight: '1.5rem',
+                    fontSize: '1.4rem',
+                    boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
                   }}>
                     ✉️
                   </div>
@@ -212,21 +243,33 @@ export default function ContactPage() {
                   display: 'flex',
                   alignItems: 'flex-start',
                   marginBottom: '1.5rem',
-                  padding: '1rem',
-                  background: '#f8f8f8',
-                  borderRadius: '10px'
+                  padding: '1.5rem',
+                  background: 'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)',
+                  borderRadius: '16px',
+                  border: '1px solid rgba(139, 69, 19, 0.1)',
+                  transition: 'all 0.3s ease',
+                  cursor: 'pointer'
+                }}
+                onMouseOver={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 8px 25px rgba(139, 69, 19, 0.15)';
+                }}
+                onMouseOut={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
                 }}>
                   <div style={{
-                    width: '50px',
-                    height: '50px',
-                    background: '#D4AF37',
+                    width: '60px',
+                    height: '60px',
+                    background: 'linear-gradient(135deg, #8B4513 0%, #A0522D 100%)',
                     borderRadius: '50%',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    marginRight: '1rem',
-                    fontSize: '1.2rem',
-                    flexShrink: 0
+                    marginRight: '1.5rem',
+                    fontSize: '1.4rem',
+                    flexShrink: 0,
+                    boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)'
                   }}>
                     📍
                   </div>
@@ -257,26 +300,30 @@ export default function ContactPage() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  background: '#25D366',
+                  background: 'linear-gradient(135deg, #25D366 0%, #20B358 100%)',
                   color: 'white',
-                  padding: '1rem 1.5rem',
-                  borderRadius: '10px',
+                  padding: '1.2rem 2rem',
+                  borderRadius: '16px',
                   textDecoration: 'none',
                   fontSize: '1.1rem',
                   fontWeight: '600',
                   transition: 'all 0.3s ease',
-                  boxShadow: '0 4px 12px rgba(37, 211, 102, 0.3)'
+                  boxShadow: '0 8px 20px rgba(37, 211, 102, 0.4)',
+                  position: 'relative',
+                  zIndex: 1
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.background = '#20B358'
-                  e.currentTarget.style.transform = 'translateY(-2px)'
+                  e.currentTarget.style.background = 'linear-gradient(135deg, #20B358 0%, #1A9A4A 100%)'
+                  e.currentTarget.style.transform = 'translateY(-3px)'
+                  e.currentTarget.style.boxShadow = '0 12px 30px rgba(37, 211, 102, 0.5)'
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.background = '#25D366'
+                  e.currentTarget.style.background = 'linear-gradient(135deg, #25D366 0%, #20B358 100%)'
                   e.currentTarget.style.transform = 'translateY(0)'
+                  e.currentTarget.style.boxShadow = '0 8px 20px rgba(37, 211, 102, 0.4)'
                 }}
               >
-                <span style={{ marginRight: '0.5rem', fontSize: '1.2rem' }}>💬</span>
+                <span style={{ marginRight: '0.75rem', fontSize: '1.3rem' }}>💬</span>
                 WhatsApp Us
               </a>
             </div>
@@ -284,18 +331,42 @@ export default function ContactPage() {
             {/* Contact Form */}
             <div style={{
               background: 'white',
-              borderRadius: '20px',
-              padding: '3rem',
-              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)',
-              border: '1px solid #f0f0f0'
+              borderRadius: '24px',
+              padding: '3.5rem',
+              boxShadow: '0 20px 40px rgba(139, 69, 19, 0.1)',
+              border: '1px solid rgba(139, 69, 19, 0.1)',
+              position: 'relative',
+              overflow: 'hidden'
             }}>
+              {/* Decorative background */}
+              <div style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '200px',
+                height: '200px',
+                background: 'linear-gradient(135deg, rgba(139, 69, 19, 0.05) 0%, rgba(160, 82, 45, 0.05) 100%)',
+                borderRadius: '50%',
+                transform: 'translate(-50%, -50%)'
+              }}></div>
+              
               <h2 style={{
-                fontSize: '2rem',
+                fontSize: '2.2rem',
                 color: '#8B4513',
-                marginBottom: '1.5rem',
+                marginBottom: '1rem',
+                fontWeight: '600',
+                position: 'relative',
+                zIndex: 1
               }}>
                 Send us a Message
               </h2>
+              <div style={{
+                width: '60px',
+                height: '3px',
+                background: 'linear-gradient(90deg, #8B4513 0%, #A0522D 100%)',
+                borderRadius: '2px',
+                marginBottom: '2rem'
+              }}></div>
 
               {submitStatus === 'success' && (
                 <div style={{
@@ -328,14 +399,24 @@ export default function ContactPage() {
                       required
                       style={{
                         width: '100%',
-                        padding: '0.875rem 1rem',
-                        border: '2px solid #e0e0e0',
-                        borderRadius: '10px',
+                        padding: '1rem 1.25rem',
+                        border: '2px solid rgba(139, 69, 19, 0.2)',
+                        borderRadius: '12px',
                         fontSize: '1rem',
                         transition: 'all 0.3s ease',
+                        background: '#fafafa',
+                        fontFamily: 'inherit'
                       }}
-                      onFocus={(e) => e.target.style.borderColor = '#D4AF37'}
-                      onBlur={(e) => e.target.style.borderColor = '#e0e0e0'}
+                      onFocus={(e) => {
+                        e.target.style.borderColor = '#8B4513';
+                        e.target.style.background = 'white';
+                        e.target.style.boxShadow = '0 0 0 3px rgba(139, 69, 19, 0.1)';
+                      }}
+                      onBlur={(e) => {
+                        e.target.style.borderColor = 'rgba(139, 69, 19, 0.2)';
+                        e.target.style.background = '#fafafa';
+                        e.target.style.boxShadow = 'none';
+                      }}
                       placeholder="Your full name"
                     />
                   </div>
@@ -462,27 +543,29 @@ export default function ContactPage() {
                   type="submit"
                   disabled={isSubmitting}
                   style={{
-                    background: isSubmitting ? '#ccc' : 'linear-gradient(135deg, #8B4513 0%, #D4AF37 100%)',
+                    background: isSubmitting ? '#ccc' : 'linear-gradient(135deg, #8B4513 0%, #A0522D 100%)',
                     color: 'white',
-                    padding: '1rem 2rem',
-                    borderRadius: '10px',
+                    padding: '1.2rem 2.5rem',
+                    borderRadius: '16px',
                     border: 'none',
                     fontSize: '1.1rem',
                     fontWeight: '600',
                     cursor: isSubmitting ? 'not-allowed' : 'pointer',
                     transition: 'all 0.3s ease',
-                    boxShadow: '0 4px 12px rgba(139, 69, 19, 0.3)',
+                    boxShadow: '0 8px 20px rgba(139, 69, 19, 0.4)',
                     outline: 'none',
+                    position: 'relative',
+                    zIndex: 1
                   }}
                   onMouseOver={(e) => {
                     if (!isSubmitting) {
-                      e.currentTarget.style.transform = 'translateY(-2px)'
-                      e.currentTarget.style.boxShadow = '0 6px 16px rgba(139, 69, 19, 0.4)'
+                      e.currentTarget.style.transform = 'translateY(-3px)'
+                      e.currentTarget.style.boxShadow = '0 12px 30px rgba(139, 69, 19, 0.5)'
                     }
                   }}
                   onMouseOut={(e) => {
                     e.currentTarget.style.transform = 'translateY(0)'
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(139, 69, 19, 0.3)'
+                    e.currentTarget.style.boxShadow = '0 8px 20px rgba(139, 69, 19, 0.4)'
                   }}
                 >
                   {isSubmitting ? (
@@ -511,7 +594,8 @@ export default function ContactPage() {
       {/* Map Section */}
       <section style={{
         padding: '4rem 0',
-        background: 'white'
+        background: 'white',
+        position: 'relative'
       }}>
         <div style={{
           maxWidth: '1200px',
@@ -519,18 +603,27 @@ export default function ContactPage() {
           padding: '0 1rem'
         }}>
           <h2 style={{
-            fontSize: '2.5rem',
+            fontSize: 'clamp(2rem, 5vw, 3rem)',
             color: '#8B4513',
             textAlign: 'center',
-            marginBottom: '3rem',
+            marginBottom: '1rem',
+            fontWeight: '600'
           }}>
             Find Us Here
           </h2>
           <div style={{
-            borderRadius: '20px',
+            width: '80px',
+            height: '3px',
+            background: 'linear-gradient(90deg, #8B4513 0%, #A0522D 100%)',
+            borderRadius: '2px',
+            margin: '0 auto 3rem'
+          }}></div>
+          <div style={{
+            borderRadius: '24px',
             overflow: 'hidden',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)',
-            height: '400px'
+            boxShadow: '0 20px 40px rgba(139, 69, 19, 0.2)',
+            height: '450px',
+            border: '3px solid rgba(139, 69, 19, 0.1)'
           }}>
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.5089649756944!2d77.09483!3d28.4089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d229b3ee1b2a7%3A0x8a1b3b8a2e6a8c8d!2sPara%2C%20Pachgaon%2C%20Gurugram%2C%20Haryana%20122105!5e0!3m2!1sen!2sin!4v1699123456789!5m2!1sen!2sin"
@@ -548,17 +641,102 @@ export default function ContactPage() {
       <Footer />
       <ScrollToTopButton />
 
-      {/* Loading Animation */}
+      {/* Responsive Design */}
       <style jsx>{`
         @keyframes spin {
           0% { transform: rotate(0deg); }
           100% { transform: rotate(360deg); }
         }
         
-        @media (max-width: 768px) {
-          div[style*="gridTemplateColumns"] {
+        /* Contact page responsive styles */
+        @media (max-width: 1024px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(500px, 1fr))"] {
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)) !important;
+            gap: 2rem !important;
+            padding: 0 1rem !important;
+          }
+          
+          div[style*="gridTemplateColumns: 1fr 1fr"] {
             grid-template-columns: 1fr !important;
             gap: 2rem !important;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(500px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+            padding: 0 0.75rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="gridTemplateColumns"] {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+          }
+          
+          div[style*="gridTemplateColumns: 1fr 1fr"] {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+          }
+          
+          div[style*="height: 450px"] {
+            height: 300px !important;
+          }
+          
+          h1[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
+          }
+          
+          h2[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
+          }
+          
+          div[style*="padding: 3.5rem"] {
+            padding: 2rem !important;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(500px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+            padding: 0 0.5rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="padding: 4rem 0"] {
+            padding: 2rem 0 !important;
+          }
+          
+          div[style*="padding: 6rem 0"] {
+            padding: 3rem 0 !important;
+          }
+          
+          div[style*="height: 450px"] {
+            height: 250px !important;
+          }
+          
+          div[style*="padding: 2rem"] {
+            padding: 1rem !important;
+          }
+          
+          div[style*="padding: 3.5rem"] {
+            padding: 1.5rem !important;
+          }
+          
+          div[style*="padding: 1.5rem"] {
+            padding: 1rem !important;
+          }
+          
+          p[style*="fontSize: 1.1rem"] {
+            font-size: 1rem !important;
+          }
+          
+          p[style*="fontSize: 0.95rem"] {
+            font-size: 0.9rem !important;
           }
         }
       `}</style>

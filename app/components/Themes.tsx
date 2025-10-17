@@ -173,7 +173,8 @@ const Themes = () => {
                   border: 'none',
                   cursor: 'pointer',
                   transition: 'all 0.3s ease',
-                  textTransform: 'uppercase'
+                  textTransform: 'uppercase',
+                  borderRadius: '6px'
                 }}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLButtonElement;
@@ -186,8 +187,12 @@ const Themes = () => {
                   target.style.background = '#8B4513';
                   target.style.transform = 'translateY(0)';
                   target.style.boxShadow = 'none';
+                }}
+                onClick={() => {
+                  const message = `Hi! I'm interested in ${theme.title.toLowerCase()} at Aravali Farm. Please provide me with more details and availability.`;
+                  window.open(`https://wa.me/917903962473?text=${encodeURIComponent(message)}`, '_blank');
                 }}>
-                  {theme.buttonText}
+                  📱 {theme.buttonText}
                 </button>
               </div>
             </div>
@@ -195,6 +200,72 @@ const Themes = () => {
         </div>
 
       </div>
+      
+      {/* Responsive Design */}
+      <style jsx>{`
+        /* Themes component responsive styles */
+        @media (max-width: 1024px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+            gap: 2rem !important;
+          }
+          
+          div[style*="padding: 6rem 0"] {
+            padding: 4rem 0 !important;
+          }
+        }
+        
+        @media (max-width: 768px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+          }
+          
+          div[style*="padding: 6rem 0"] {
+            padding: 3rem 0 !important;
+          }
+          
+          h2[style*="fontSize: clamp(2.5rem, 6vw, 4rem)"] {
+            font-size: clamp(2rem, 5vw, 3rem) !important;
+          }
+          
+          div[style*="padding: 2rem"] {
+            padding: 1.5rem !important;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+          }
+          
+          div[style*="padding: 6rem 0"] {
+            padding: 2rem 0 !important;
+          }
+          
+          h2[style*="fontSize: clamp(2.5rem, 6vw, 4rem)"] {
+            font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
+          }
+          
+          div[style*="padding: 2rem"] {
+            padding: 1rem !important;
+          }
+          
+          h3[style*="fontSize: 1.5rem"] {
+            font-size: 1.25rem !important;
+          }
+          
+          p[style*="fontSize: 1rem"] {
+            font-size: 0.9rem !important;
+          }
+          
+          button[style*="fontSize: 1rem"] {
+            font-size: 0.9rem !important;
+            padding: 0.8rem 1.5rem !important;
+          }
+        }
+      `}</style>
     </section>
   )
 }
