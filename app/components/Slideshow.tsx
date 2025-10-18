@@ -22,7 +22,7 @@ const Slideshow = () => {
   }, [slides.length])
 
   return (
-    <div className="slideshow-container" style={{ position: 'relative', height: '80vh', marginTop: '120px', marginLeft: '5%', marginRight: '5%', overflow: 'hidden', borderRadius: '20px' }}>
+    <div className="slideshow-container" style={{ position: 'relative', height: '100vh', marginTop: '0', marginLeft: '0', marginRight: '0', overflow: 'hidden', borderRadius: '0' }}>
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -73,16 +73,6 @@ const Slideshow = () => {
               flexDirection: 'column',
               alignItems: 'center'
             }}>
-              <img
-                src="/unnamed-removebg-preview.png"
-                alt="Aravali Farm Logo"
-                style={{
-                  width: '120px',
-                  height: '120px',
-                  objectFit: 'contain',
-                  marginBottom: '1rem'
-                }}
-              />
               <h1 style={{
                 fontSize: 'clamp(2rem, 6vw, 4rem)',
                 letterSpacing: '0.15em'
@@ -96,7 +86,7 @@ const Slideshow = () => {
                 marginBottom: '1rem'
               }}></div>
               <p style={{
-                color: '#8B4513',
+                color: 'white',
                 fontSize: 'clamp(1rem, 3vw, 1.25rem)',
                 letterSpacing: '0.1em',
                 fontWeight: '300'
@@ -131,7 +121,7 @@ const Slideshow = () => {
               target.style.boxShadow = 'none'
             }}
             onClick={() => {
-              window.open('https://wa.me/917903962473?text=Hi! I would like to book a stay at Aravali Farm. Please provide me with more details.', '_blank')
+              window.location.href = '/contact'
             }}
           >
             📱 Book Now
@@ -139,60 +129,102 @@ const Slideshow = () => {
         </div>
       </div>
 
-      {/* Slide indicators */}
+      {/* Scroll Indicator */}
       <div style={{
         position: 'absolute',
-        bottom: '2rem',
+        bottom: '20px',
         left: '50%',
         transform: 'translateX(-50%)',
         display: 'flex',
-        gap: '0.5rem'
+        flexDirection: 'column',
+        alignItems: 'center',
+        color: 'white',
+        textShadow: '1px 1px 2px rgba(0,0,0,0.7)',
+        animation: 'bounce 2s infinite'
       }}>
-        {slides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            style={{
-              width: '12px',
-              height: '12px',
-              borderRadius: '50%',
-              border: 'none',
-              background: index === currentSlide ? '#D4AF37' : 'rgba(255, 255, 255, 0.5)',
-              cursor: 'pointer',
-              transition: 'all 0.3s ease'
-            }}
-          />
-        ))}
+        <div style={{
+          fontSize: '0.9rem',
+          fontWeight: '500',
+          marginBottom: '0.5rem',
+          textAlign: 'center'
+        }}>
+          Scroll to explore
+        </div>
+        <div style={{
+          width: '2px',
+          height: '30px',
+          background: 'rgba(255, 255, 255, 0.8)',
+          borderRadius: '1px',
+          position: 'relative',
+          overflow: 'hidden'
+        }}>
+          <div style={{
+            position: 'absolute',
+            top: '0',
+            left: '0',
+            width: '100%',
+            height: '10px',
+            background: 'white',
+            borderRadius: '1px',
+            animation: 'scrollIndicator 2s infinite'
+          }}></div>
+        </div>
       </div>
       
       {/* Responsive Design */}
       <style jsx>{`
+        @keyframes bounce {
+          0%, 20%, 50%, 80%, 100% {
+            transform: translateX(-50%) translateY(0);
+          }
+          40% {
+            transform: translateX(-50%) translateY(-10px);
+          }
+          60% {
+            transform: translateX(-50%) translateY(-5px);
+          }
+        }
+        
+        @keyframes scrollIndicator {
+          0% {
+            transform: translateY(-10px);
+            opacity: 0;
+          }
+          50% {
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(30px);
+            opacity: 0;
+          }
+        }
+        
         /* Slideshow responsive styles */
         @media (max-width: 1024px) {
-          div[style*="height: 80vh"] {
-            height: 70vh !important;
+          div[style*="height: 100vh"] {
+            height: 100vh !important;
           }
           
-          div[style*="marginTop: 120px"] {
-            margin-top: 100px !important;
+          div[style*="marginTop: 0"] {
+            margin-top: 0 !important;
           }
         }
         
         @media (max-width: 768px) {
-          div[style*="height: 80vh"] {
-            height: 60vh !important;
+          div[style*="height: 100vh"] {
+            height: 100vh !important;
           }
           
-          div[style*="marginTop: 120px"] {
-            margin-top: 80px !important;
+          div[style*="marginTop: 0"] {
+            margin-top: 0 !important;
           }
           
-          div[style*="marginLeft: 5%"] {
-            margin-left: 2% !important;
+          div[style*="marginLeft: 0"] {
+            margin-left: 0 !important;
           }
           
-          div[style*="marginRight: 5%"] {
-            margin-right: 2% !important;
+          div[style*="marginRight: 0"] {
+            margin-right: 0 !important;
           }
           
           h1[style*="fontSize: clamp(3rem, 8vw, 6rem)"] {
@@ -209,20 +241,20 @@ const Slideshow = () => {
         }
         
         @media (max-width: 480px) {
-          div[style*="height: 80vh"] {
-            height: 50vh !important;
+          div[style*="height: 100vh"] {
+            height: 100vh !important;
           }
           
-          div[style*="marginTop: 120px"] {
-            margin-top: 70px !important;
+          div[style*="marginTop: 0"] {
+            margin-top: 0 !important;
           }
           
-          div[style*="marginLeft: 5%"] {
-            margin-left: 1% !important;
+          div[style*="marginLeft: 0"] {
+            margin-left: 0 !important;
           }
           
-          div[style*="marginRight: 5%"] {
-            margin-right: 1% !important;
+          div[style*="marginRight: 0"] {
+            margin-right: 0 !important;
           }
           
           h1[style*="fontSize: clamp(3rem, 8vw, 6rem)"] {

@@ -22,8 +22,9 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
   const navItems = [
     { name: 'Blogs', href: '#blogs' },
     { name: 'Gallery', href: '/Gallery' },
-    { name: 'Album', href: '/Album' },
     { name: 'Contact', href: '/contact' },
+    { name: 'Album', href: '/Album' },
+    
   ]
 
   const navLinkStyle = (isScrolled: boolean): React.CSSProperties => ({
@@ -31,11 +32,11 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
     fontFamily:
       '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     fontWeight: '500',
-    color: isScrolled ? 'white' : 'white',
+    color: 'white',
     textDecoration: 'none',
     padding: '0.5rem 0',
     transition: 'all 0.3s ease',
-    textShadow: !isScrolled ? '1px 1px 2px rgba(0,0,0,0.5)' : 'none',
+    textShadow: !isScrolled ? '1px 1px 2px rgba(0,0,0,0.7)' : 'none',
   })
 
   return (
@@ -46,10 +47,10 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
         left: 0,
         right: 0,
         zIndex: 50,
-        background: 'rgba(139, 69, 19, 0.95)',
-        backdropFilter: 'blur(15px)',
-        boxShadow: '0 8px 32px rgba(139, 69, 19, 0.3)',
-        borderBottom: '1px solid rgba(139, 69, 19, 0.3)',
+        background: isScrolled ? 'rgba(139, 69, 19, 0.95)' : 'transparent',
+        backdropFilter: isScrolled ? 'blur(15px)' : 'none',
+        boxShadow: isScrolled ? '0 8px 32px rgba(139, 69, 19, 0.3)' : 'none',
+        borderBottom: isScrolled ? '1px solid rgba(139, 69, 19, 0.3)' : 'none',
         transition: 'all 0.3s ease',
       }}
     >
@@ -97,10 +98,10 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
               style={{
                 display: 'flex',
                 gap: '0.5rem',
-                background: '#8B4513',
+                background: 'transparent',
                 borderRadius: '9999px',
                 padding: '4px',
-                border: 'none',
+                border: '1px solid rgba(255, 255, 255, 0.3)',
                 position: 'relative',
               }}
             >
@@ -138,17 +139,15 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                 }}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLButtonElement
-                  if (location === 'gurgaon') {
-                    target.style.color = '#A0522D'
-                  } else {
-                    target.style.color = '#D4AF37'
+                  if (location !== 'gurgaon') {
+                    target.style.background = 'rgba(255, 255, 255, 0.1)'
+                    target.style.color = '#F5F5F5'
                   }
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLButtonElement
-                  if (location === 'gurgaon') {
-                    target.style.color = '#8B4513'
-                  } else {
+                  if (location !== 'gurgaon') {
+                    target.style.background = 'transparent'
                     target.style.color = 'white'
                   }
                 }}
@@ -175,17 +174,15 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                 }}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLButtonElement
-                  if (location === 'noida') {
-                    target.style.color = '#A0522D'
-                  } else {
-                    target.style.color = '#D4AF37'
+                  if (location !== 'noida') {
+                    target.style.background = 'rgba(255, 255, 255, 0.1)'
+                    target.style.color = '#F5F5F5'
                   }
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLButtonElement
-                  if (location === 'noida') {
-                    target.style.color = '#8B4513'
-                  } else {
+                  if (location !== 'noida') {
+                    target.style.background = 'transparent'
                     target.style.color = 'white'
                   }
                 }}
@@ -199,14 +196,28 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
               <Link
                 key={item.name}
                 href={item.href}
-                style={navLinkStyle(isScrolled)}
+                style={{
+                  ...navLinkStyle(isScrolled),
+                  padding: '0.5rem 1.5rem',
+                  borderRadius: '9999px',
+                  border: '1px solid rgba(255, 255, 255, 0.3)',
+                  background: 'transparent',
+                  transition: 'all 0.3s ease',
+                  display: 'inline-block',
+                  textAlign: 'center',
+                  minWidth: '100px'
+                }}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLAnchorElement
-                  target.style.color = '#F5F5F5'
+                  target.style.background = 'white'
+                  target.style.border = '1px solid white'
+                  target.style.color = '#333'
                   target.style.transform = 'translateY(-1px)'
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLAnchorElement
+                  target.style.background = 'transparent'
+                  target.style.border = '1px solid rgba(255, 255, 255, 0.3)'
                   target.style.color = 'white'
                   target.style.transform = 'translateY(0)'
                 }}
@@ -280,9 +291,10 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
               display: 'flex', 
               gap: '0.5rem', 
               justifyContent: 'center',
-              background: '#8B4513',
+              background: 'transparent',
               borderRadius: '9999px',
               padding: '4px',
+              border: '1px solid rgba(255, 255, 255, 0.3)',
               position: 'relative',
             }}>
               {/* Sliding Background for Mobile */}
@@ -310,9 +322,23 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   color: location === 'gurgaon' ? '#8B4513' : 'white',
                   outline: 'none',
                   fontWeight: location === 'gurgaon' ? '600' : '500',
-                  transition: 'color 0.3s ease',
+                  transition: 'all 0.3s ease',
                   position: 'relative',
                   zIndex: 2,
+                }}
+                onMouseOver={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location !== 'gurgaon') {
+                    target.style.background = 'rgba(255, 255, 255, 0.1)'
+                    target.style.color = '#F5F5F5'
+                  }
+                }}
+                onMouseOut={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location !== 'gurgaon') {
+                    target.style.background = 'transparent'
+                    target.style.color = 'white'
+                  }
                 }}
               >
                 Gurgaon
@@ -328,9 +354,23 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   color: location === 'noida' ? '#8B4513' : 'white',
                   outline: 'none',
                   fontWeight: location === 'noida' ? '600' : '500',
-                  transition: 'color 0.3s ease',
+                  transition: 'all 0.3s ease',
                   position: 'relative',
                   zIndex: 2,
+                }}
+                onMouseOver={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location !== 'noida') {
+                    target.style.background = 'rgba(255, 255, 255, 0.1)'
+                    target.style.color = '#F5F5F5'
+                  }
+                }}
+                onMouseOut={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location !== 'noida') {
+                    target.style.background = 'transparent'
+                    target.style.color = 'white'
+                  }
                 }}
               >
                 Noida
@@ -349,19 +389,29 @@ const Navigation = ({ location, setLocation }: NavigationProps) => {
                   fontWeight: '500',
                   color: 'white',
                   textDecoration: 'none',
-                  padding: '0.75rem 0',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
+                  padding: '0.75rem 1.5rem',
+                  borderRadius: '9999px',
+                  border: '1px solid rgba(255, 255, 255, 0.3)',
+                  background: 'transparent',
                   transition: 'all 0.3s ease',
+                  display: 'block',
+                  textAlign: 'center',
+                  margin: '0.5rem 0',
+                  minWidth: '120px'
                 }}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLAnchorElement
-                  target.style.color = '#F5F5F5'
-                  target.style.paddingLeft = '0.5rem'
+                  target.style.background = 'white'
+                  target.style.border = '1px solid white'
+                  target.style.color = '#333'
+                  target.style.transform = 'translateY(-1px)'
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLAnchorElement
+                  target.style.background = 'transparent'
+                  target.style.border = '1px solid rgba(255, 255, 255, 0.3)'
                   target.style.color = 'white'
-                  target.style.paddingLeft = '0'
+                  target.style.transform = 'translateY(0)'
                 }}
               >
                 {item.name}

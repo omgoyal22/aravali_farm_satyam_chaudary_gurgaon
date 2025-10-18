@@ -88,10 +88,10 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
               style={{
                 display: 'flex',
                 gap: '0.5rem',
-                background: '#8B4513',
+                background: 'transparent',
                 borderRadius: '9999px',
                 padding: '4px',
-                border: 'none',
+                border: '1px solid rgba(255, 255, 255, 0.3)',
                 position: 'relative',
               }}
             >
@@ -129,17 +129,15 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                 }}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLButtonElement
-                  if (location === 'gurgaon') {
-                    target.style.color = '#A0522D'
-                  } else {
-                    target.style.color = '#D4AF37'
+                  if (location !== 'gurgaon') {
+                    target.style.background = 'rgba(255, 255, 255, 0.1)'
+                    target.style.color = '#F5F5F5'
                   }
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLButtonElement
-                  if (location === 'gurgaon') {
-                    target.style.color = '#8B4513'
-                  } else {
+                  if (location !== 'gurgaon') {
+                    target.style.background = 'transparent'
                     target.style.color = 'white'
                   }
                 }}
@@ -166,17 +164,15 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                 }}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLButtonElement
-                  if (location === 'noida') {
-                    target.style.color = '#A0522D'
-                  } else {
-                    target.style.color = '#D4AF37'
+                  if (location !== 'noida') {
+                    target.style.background = 'rgba(255, 255, 255, 0.1)'
+                    target.style.color = '#F5F5F5'
                   }
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLButtonElement
-                  if (location === 'noida') {
-                    target.style.color = '#8B4513'
-                  } else {
+                  if (location !== 'noida') {
+                    target.style.background = 'transparent'
                     target.style.color = 'white'
                   }
                 }}
@@ -190,14 +186,33 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
               <Link
                 key={item.name}
                 href={item.href}
-                style={navLinkStyle()}
+                style={{
+                  fontSize: '0.875rem',
+                  fontFamily:
+                    '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+                  fontWeight: '500',
+                  color: 'white',
+                  textDecoration: 'none',
+                  padding: '0.5rem 1.5rem',
+                  borderRadius: '9999px',
+                  border: '1px solid rgba(255, 255, 255, 0.3)',
+                  background: 'transparent',
+                  transition: 'all 0.3s ease',
+                  display: 'inline-block',
+                  textAlign: 'center',
+                  minWidth: '100px'
+                }}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLAnchorElement
-                  target.style.color = '#F5F5F5'
+                  target.style.background = 'white'
+                  target.style.border = '1px solid white'
+                  target.style.color = '#333'
                   target.style.transform = 'translateY(-1px)'
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLAnchorElement
+                  target.style.background = 'transparent'
+                  target.style.border = '1px solid rgba(255, 255, 255, 0.3)'
                   target.style.color = 'white'
                   target.style.transform = 'translateY(0)'
                 }}
@@ -267,7 +282,30 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
             className="mobile-menu"
           >
             {/* Location toggle inside mobile menu */}
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+            <div style={{ 
+              display: 'flex', 
+              gap: '0.5rem', 
+              justifyContent: 'center',
+              background: 'transparent',
+              borderRadius: '9999px',
+              padding: '4px',
+              border: '1px solid rgba(255, 255, 255, 0.3)',
+              position: 'relative',
+            }}>
+              {/* Sliding Background for Mobile */}
+              <div
+                style={{
+                  position: 'absolute',
+                  top: '4px',
+                  left: location === 'gurgaon' ? '4px' : 'calc(50% + 2px)',
+                  width: 'calc(50% - 2px)',
+                  height: 'calc(100% - 8px)',
+                  background: 'white',
+                  borderRadius: '9999px',
+                  transition: 'left 0.3s ease',
+                  zIndex: 1,
+                }}
+              />
               <button
                 onClick={() => setLocation('gurgaon')}
                 style={{
@@ -275,12 +313,27 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                   borderRadius: '9999px',
                   border: 'none',
                   cursor: 'pointer',
-                  background:
-                    location === 'gurgaon' ? 'white' : 'transparent',
+                  background: 'transparent',
                   color: location === 'gurgaon' ? '#8B4513' : 'white',
                   outline: 'none',
                   fontWeight: location === 'gurgaon' ? '600' : '500',
                   transition: 'all 0.3s ease',
+                  position: 'relative',
+                  zIndex: 2,
+                }}
+                onMouseOver={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location !== 'gurgaon') {
+                    target.style.background = 'rgba(255, 255, 255, 0.1)'
+                    target.style.color = '#F5F5F5'
+                  }
+                }}
+                onMouseOut={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location !== 'gurgaon') {
+                    target.style.background = 'transparent'
+                    target.style.color = 'white'
+                  }
                 }}
               >
                 Gurgaon
@@ -292,12 +345,27 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                   borderRadius: '9999px',
                   border: 'none',
                   cursor: 'pointer',
-                  background:
-                    location === 'noida' ? 'white' : 'transparent',
+                  background: 'transparent',
                   color: location === 'noida' ? '#8B4513' : 'white',
                   outline: 'none',
                   fontWeight: location === 'noida' ? '600' : '500',
                   transition: 'all 0.3s ease',
+                  position: 'relative',
+                  zIndex: 2,
+                }}
+                onMouseOver={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location !== 'noida') {
+                    target.style.background = 'rgba(255, 255, 255, 0.1)'
+                    target.style.color = '#F5F5F5'
+                  }
+                }}
+                onMouseOut={(e) => {
+                  const target = e.target as HTMLButtonElement
+                  if (location !== 'noida') {
+                    target.style.background = 'transparent'
+                    target.style.color = 'white'
+                  }
                 }}
               >
                 Noida
@@ -316,19 +384,29 @@ const Navigationforgallery = ({ location, setLocation }: NavigationProps) => {
                   fontWeight: '500',
                   color: 'white',
                   textDecoration: 'none',
-                  padding: '0.75rem 0',
-                  borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
+                  padding: '0.75rem 1.5rem',
+                  borderRadius: '9999px',
+                  border: '1px solid rgba(255, 255, 255, 0.3)',
+                  background: 'transparent',
                   transition: 'all 0.3s ease',
+                  display: 'block',
+                  textAlign: 'center',
+                  margin: '0.5rem 0',
+                  minWidth: '120px'
                 }}
                 onMouseOver={(e) => {
                   const target = e.target as HTMLAnchorElement
-                  target.style.color = '#F5F5F5'
-                  target.style.paddingLeft = '0.5rem'
+                  target.style.background = 'white'
+                  target.style.border = '1px solid white'
+                  target.style.color = '#333'
+                  target.style.transform = 'translateY(-1px)'
                 }}
                 onMouseOut={(e) => {
                   const target = e.target as HTMLAnchorElement
+                  target.style.background = 'transparent'
+                  target.style.border = '1px solid rgba(255, 255, 255, 0.3)'
                   target.style.color = 'white'
-                  target.style.paddingLeft = '0'
+                  target.style.transform = 'translateY(0)'
                 }}
               >
                 {item.name}

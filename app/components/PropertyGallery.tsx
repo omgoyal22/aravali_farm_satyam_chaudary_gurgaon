@@ -113,7 +113,7 @@ export default function PropertyGallery() {
         style={{
           display: 'grid',
           gap: '2.5rem',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
           maxWidth: '1400px',
           margin: '0 auto',
           width: '100%',
@@ -280,8 +280,8 @@ export default function PropertyGallery() {
       <style jsx>{`
         /* Gallery page responsive styles */
         @media (max-width: 1024px) {
-          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(350px, 1fr))"] {
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(280px, 1fr))"] {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
             gap: 2rem !important;
             padding: 0 1rem !important;
           }
@@ -292,7 +292,7 @@ export default function PropertyGallery() {
         }
         
         @media (max-width: 768px) {
-          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(350px, 1fr))"] {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(280px, 1fr))"] {
             grid-template-columns: 1fr !important;
             gap: 1.5rem !important;
             padding: 0 0.75rem !important;
@@ -318,7 +318,7 @@ export default function PropertyGallery() {
         }
         
         @media (max-width: 480px) {
-          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(350px, 1fr))"] {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(280px, 1fr))"] {
             grid-template-columns: 1fr !important;
             gap: 1rem !important;
             padding: 0 0.5rem !important;
@@ -356,6 +356,56 @@ export default function PropertyGallery() {
           
           button[style*="fontSize: 0.875rem"] {
             font-size: 0.8rem !important;
+          }
+        }
+        
+        @media (max-width: 360px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(280px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 0.75rem !important;
+            padding: 0 0.25rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="padding: 8rem 1.5rem 4rem"] {
+            padding: 2rem 0.25rem 1rem !important;
+          }
+          
+          h2[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1rem, 3vw, 1.5rem) !important;
+          }
+          
+          div[style*="height: 250px"] {
+            height: 160px !important;
+          }
+          
+          div[style*="padding: 1.25rem"] {
+            padding: 0.5rem !important;
+          }
+          
+          h3[style*="fontSize: 1.125rem"] {
+            font-size: 0.9rem !important;
+            line-height: 1.3 !important;
+          }
+          
+          p[style*="fontSize: 0.875rem"] {
+            font-size: 0.75rem !important;
+          }
+          
+          span[style*="fontSize: 0.875rem"] {
+            font-size: 0.7rem !important;
+            padding: 2px 8px !important;
+          }
+          
+          button[style*="fontSize: 0.875rem"] {
+            font-size: 0.75rem !important;
+            padding: 0.4rem !important;
+          }
+          
+          div[style*="padding: 6px 12px"] {
+            padding: 4px 8px !important;
+            font-size: 0.7rem !important;
           }
         }
       `}</style>

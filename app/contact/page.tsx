@@ -77,7 +77,7 @@ export default function ContactPage() {
         }}>
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(500px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
             gap: '3rem',
             alignItems: 'start',
             width: '100%',
@@ -648,10 +648,19 @@ export default function ContactPage() {
           100% { transform: rotate(360deg); }
         }
         
+        /* Prevent horizontal overflow */
+        * {
+          box-sizing: border-box;
+        }
+        
+        body {
+          overflow-x: hidden;
+        }
+        
         /* Contact page responsive styles */
         @media (max-width: 1024px) {
-          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(500px, 1fr))"] {
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)) !important;
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(400px, 1fr))"] {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)) !important;
             gap: 2rem !important;
             padding: 0 1rem !important;
           }
@@ -663,10 +672,10 @@ export default function ContactPage() {
         }
         
         @media (max-width: 768px) {
-          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(500px, 1fr))"] {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(400px, 1fr))"] {
             grid-template-columns: 1fr !important;
-            gap: 1.5rem !important;
-            padding: 0 0.75rem !important;
+            gap: 2rem !important;
+            padding: 0 1rem !important;
             max-width: 100% !important;
             width: 100% !important;
           }
@@ -696,13 +705,17 @@ export default function ContactPage() {
           div[style*="padding: 3.5rem"] {
             padding: 2rem !important;
           }
+          
+          div[style*="padding: 4rem 0"] {
+            padding: 3rem 0 !important;
+          }
         }
         
         @media (max-width: 480px) {
-          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(500px, 1fr))"] {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
             grid-template-columns: 1fr !important;
-            gap: 1rem !important;
-            padding: 0 0.5rem !important;
+            gap: 1.5rem !important;
+            padding: 0 0.75rem !important;
             max-width: 100% !important;
             width: 100% !important;
           }
@@ -736,6 +749,139 @@ export default function ContactPage() {
           }
           
           p[style*="fontSize: 0.95rem"] {
+            font-size: 0.9rem !important;
+          }
+          
+          h4[style*="fontSize: 1.1rem"] {
+            font-size: 1rem !important;
+          }
+          
+          /* Fix card cutoff issues */
+          div[style*="display: flex"] {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+          }
+          
+          div[style*="marginBottom: 1.5rem"] {
+            margin-bottom: 1rem !important;
+          }
+          
+          div[style*="width: 60px"] {
+            width: 50px !important;
+            height: 50px !important;
+          }
+          
+          div[style*="marginRight: 1.5rem"] {
+            margin-right: 1rem !important;
+            margin-bottom: 0.75rem !important;
+          }
+        }
+        
+        @media (max-width: 360px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+            padding: 0 0.5rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="padding: 3.5rem"] {
+            padding: 1rem !important;
+          }
+          
+          div[style*="padding: 1.5rem"] {
+            padding: 0.75rem !important;
+          }
+          
+          h1[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1.25rem, 3vw, 2rem) !important;
+          }
+          
+          h2[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1.25rem, 3vw, 2rem) !important;
+          }
+          
+          /* Extra small mobile fixes */
+          div[style*="display: flex"] {
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+          }
+          
+          div[style*="width: 60px"] {
+            width: 45px !important;
+            height: 45px !important;
+          }
+          
+          div[style*="marginRight: 1.5rem"] {
+            margin-right: 0 !important;
+            margin-bottom: 0.5rem !important;
+          }
+          
+          div[style*="marginBottom: 1.5rem"] {
+            margin-bottom: 0.75rem !important;
+          }
+        }
+        
+        @media (max-width: 320px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 0.75rem !important;
+            padding: 0 0.25rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="padding: 3.5rem"] {
+            padding: 0.75rem !important;
+          }
+          
+          div[style*="padding: 1.5rem"] {
+            padding: 0.75rem !important;
+          }
+          
+          div[style*="padding: 2rem"] {
+            padding: 0.75rem !important;
+          }
+          
+          h1[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1rem, 3vw, 1.5rem) !important;
+          }
+          
+          h2[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1rem, 3vw, 1.5rem) !important;
+          }
+          
+          div[style*="display: flex"] {
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+          }
+          
+          div[style*="width: 60px"] {
+            width: 40px !important;
+            height: 40px !important;
+          }
+          
+          div[style*="marginRight: 1.5rem"] {
+            margin-right: 0 !important;
+            margin-bottom: 0.5rem !important;
+          }
+          
+          div[style*="marginBottom: 1.5rem"] {
+            margin-bottom: 0.5rem !important;
+          }
+          
+          p[style*="fontSize: 1.1rem"] {
+            font-size: 0.9rem !important;
+          }
+          
+          p[style*="fontSize: 0.95rem"] {
+            font-size: 0.85rem !important;
+          }
+          
+          h4[style*="fontSize: 1.1rem"] {
             font-size: 0.9rem !important;
           }
         }

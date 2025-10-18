@@ -177,7 +177,7 @@ export default function AlbumPage() {
             <div style={{
               display: 'grid',
               gap: '3rem',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(600px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
               justifyContent: 'center',
               width: '100%',
               maxWidth: '100%',
@@ -433,11 +433,21 @@ export default function AlbumPage() {
 
       {/* Responsive Design */}
       <style jsx>{`
+        /* Prevent horizontal overflow */
+        * {
+          box-sizing: border-box;
+        }
+        
+        body {
+          overflow-x: hidden;
+        }
+        
         /* Album page responsive styles */
         @media (max-width: 1024px) {
-          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(600px, 1fr))"] {
-            grid-template-columns: 1fr !important;
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
             gap: 2rem !important;
+            padding: 0 1rem !important;
           }
           
           div[style*="padding: 4rem 0"] {
@@ -446,9 +456,10 @@ export default function AlbumPage() {
         }
         
         @media (max-width: 768px) {
-          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(600px, 1fr))"] {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
             grid-template-columns: 1fr !important;
-            gap: 1.5rem !important;
+            gap: 2rem !important;
+            padding: 0 1rem !important;
             max-width: 100% !important;
             width: 100% !important;
           }
@@ -474,12 +485,17 @@ export default function AlbumPage() {
           div[style*="padding: 1.5rem"] {
             padding: 1rem !important;
           }
+          
+          h3[style*="fontSize: 1.5rem"] {
+            font-size: 1.25rem !important;
+          }
         }
         
         @media (max-width: 480px) {
-          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(600px, 1fr))"] {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
             grid-template-columns: 1fr !important;
-            gap: 1rem !important;
+            gap: 1.5rem !important;
+            padding: 0 0.75rem !important;
             max-width: 100% !important;
             width: 100% !important;
           }
@@ -502,6 +518,92 @@ export default function AlbumPage() {
           
           h1[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
             font-size: clamp(1.25rem, 3vw, 2rem) !important;
+          }
+          
+          h3[style*="fontSize: 1.5rem"] {
+            font-size: 1.1rem !important;
+          }
+          
+          div[style*="padding: 1.5rem 1.5rem 1rem"] {
+            padding: 1rem 1rem 0.75rem !important;
+          }
+        }
+        
+        @media (max-width: 360px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+            padding: 0 0.5rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="gridTemplateColumns: 2fr 1fr"] {
+            height: 220px !important;
+          }
+          
+          div[style*="gridTemplateRows: 1fr 1fr"] {
+            height: 110px !important;
+          }
+          
+          div[style*="padding: 1.5rem"] {
+            padding: 0.5rem !important;
+          }
+          
+          div[style*="padding: 1.5rem 1.5rem 1rem"] {
+            padding: 0.75rem 0.75rem 0.5rem !important;
+          }
+          
+          h1[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(1rem, 2.5vw, 1.5rem) !important;
+          }
+          
+          h3[style*="fontSize: 1.5rem"] {
+            font-size: 1rem !important;
+          }
+          
+          button[style*="fontSize: 0.8rem"] {
+            font-size: 0.7rem !important;
+            padding: 0.3rem 0.6rem !important;
+          }
+        }
+        
+        @media (max-width: 320px) {
+          div[style*="gridTemplateColumns: repeat(auto-fit, minmax(300px, 1fr))"] {
+            grid-template-columns: 1fr !important;
+            gap: 0.75rem !important;
+            padding: 0 0.25rem !important;
+            max-width: 100% !important;
+            width: 100% !important;
+          }
+          
+          div[style*="gridTemplateColumns: 2fr 1fr"] {
+            height: 200px !important;
+          }
+          
+          div[style*="gridTemplateRows: 1fr 1fr"] {
+            height: 100px !important;
+          }
+          
+          div[style*="padding: 1.5rem"] {
+            padding: 0.5rem !important;
+          }
+          
+          div[style*="padding: 1.5rem 1.5rem 1rem"] {
+            padding: 0.75rem 0.75rem 0.5rem !important;
+          }
+          
+          h1[style*="fontSize: clamp(2rem, 5vw, 3rem)"] {
+            font-size: clamp(0.9rem, 2.5vw, 1.25rem) !important;
+          }
+          
+          h3[style*="fontSize: 1.5rem"] {
+            font-size: 0.9rem !important;
+          }
+          
+          button[style*="fontSize: 0.8rem"] {
+            font-size: 0.65rem !important;
+            padding: 0.25rem 0.5rem !important;
           }
         }
         
